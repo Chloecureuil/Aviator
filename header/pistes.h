@@ -1,0 +1,31 @@
+#include "avions.h"
+
+typedef enum {
+    GRAND,
+    MOYEN,
+    PETIT
+} Categorie_piste;
+
+typedef struct Piste {
+    int id;
+    float longueur;
+    Categorie_piste cat_piste;
+    int limite;
+    avion* premier_avion;
+    avion* dernier_avion;
+} piste;
+
+typedef struct Parking {
+    int limite;
+    avion* premier_avion;
+    avion* dernier_avion;
+} parking;
+
+typedef struct Ciel {
+    avion* premier_avion;
+    avion* dernier_avion;
+} ciel;
+
+piste creer_piste();
+parking creer_parking();
+ciel creer_ciel();
