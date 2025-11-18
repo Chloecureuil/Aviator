@@ -1,8 +1,8 @@
 #ifndef VERIFS_H
 #define VERIFS_H
 
-#include "../header/avions.h"
-#include "../header/pistes.h"
+#include "avions.h"
+#include "pistes.h"
 
 int compte_taille_liste(avion* liste);
 bool verif_limite_parking(parking liste);
