@@ -26,3 +26,23 @@ int main(void) {
     return 0;
 }
 ```
+
+Prototypes :
+```c
+avion creer_avion();
+int sauvegarde_fichier_avion(avion* liste);
+avion* chargement_fichier_avion(avion* liste);
+int sauvegarde_fichier_piste(avion* liste, char nom_fichier);
+avion* chargement_fichier_piste(avion* liste, char nom_fichier);
+void affiche_liste_parking(parking park);
+void affiche_liste_piste(piste pist);
+void affiche_liste_ciel(ciel c);
+avion* creer_liste_avion();
+avion* changement_liste (avion* liste_depart, avion* liste_arrivee);
+avion* suprr_debut(avion* liste); // normalement comportement file
+avion* ajout_fin(avion* liste);
+piste creer_piste();
+parking creer_parking();
+ciel creer_ciel();
+int compte_taille_liste(avion* liste);
+```
