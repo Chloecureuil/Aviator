@@ -1,3 +1,6 @@
+#ifndef AVIONS_H
+#define AVIONS_H
+
 typedef enum {
     LIGNE,
     AFFAIRE,
@@ -17,3 +20,5 @@ typedef struct Avion {
 } avion;
 
 avion creer_avion();
+
+#endif // AVIONS_H
