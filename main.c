@@ -2,9 +2,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include "include/affichage.h"
+#include "include/listes.h"
+
 int main(){
-
   affichage();
-
-    return 0;
+  creer_liste_avion();
+  return 0;
 }
