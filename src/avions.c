@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "../include/avions.h"
 
-avion creer_avion()
+avion* creer_avion()
 {
     avion *av = malloc(sizeof(avion));
     int cat = -1;
