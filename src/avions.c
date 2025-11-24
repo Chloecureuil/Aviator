@@ -2,14 +2,15 @@
 #include <stdio.h>
 #include "../include/avions.h"
 
-
 avion creer_avion()
 {
     avion *av = malloc(sizeof(avion));
     int cat = -1;
     printf("Vous souhaitez saisir un nouvel avion\n");
     printf("Id de l'avion ?\n");
-    scanf("%d\n", &av->id);
+    scanf("%d", &av->id);
+    printf("Nombre de passager possible?\n");
+    scanf("%d", &av->nb_passagers);
     do
     {
         printf("Catégorie de l'avion ? (1) Ligne (2)Affaire (3)Leger\n");
@@ -27,8 +28,41 @@ avion creer_avion()
             break;
         }
 
-    } while (cat!=1 || cat!=2 || cat!=3);
+    } while (cat != 1 && cat != 2 && cat != 3);
     av->etat = SOL;
-    printf("Nombre de passager possible?\n");
-    scanf("%d\n", &av->nb_passagers);
+    printf("______________________________\n");
+    printf("|Vous avez ajouter un avion\n");
+    printf("|Son ID est %d\n", av->id);
+    printf("|Sa catégorie est %s\n", categorie_to_string(av->cat_avion));
+    printf("|Son état est %s\n", etat_to_string(av->etat));
+    printf("|Le nombre de passager est %d\n", av->nb_passagers);
+    printf("______________________________\n");
+}
+
+const char *etat_to_string(Etat e)
+{
+    switch (e)
+    {
+    case SOL:
+        return "SOL";
+    case VOL:
+        return "VOL";
+    default:
+        return "INCONNU";
+    }
+}
+
+const char *categorie_to_string(Categorie_avion c)
+{
+    switch (c)
+    {
+    case LIGNE:
+        return "Ligne";
+    case AFFAIRE:
+        return "Affaire";
+    case LEGER:
+        return "Léger";
+    default:
+        return "Inconnu";
+    }
 }

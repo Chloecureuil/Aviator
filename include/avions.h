@@ -20,5 +20,7 @@ typedef struct Avion {
 } avion;
 
 avion creer_avion();
+const char* categorie_to_string(Categorie_avion c);
+const char* etat_to_string(Etat e);
 
 #endif // AVIONS_H
