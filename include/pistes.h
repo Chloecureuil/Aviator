@@ -1,3 +1,6 @@
+#ifndef PISTES_H
+#define PISTES_H
+
 #include "avions.h"
 
 typedef enum {
@@ -29,3 +32,5 @@ typedef struct Ciel {
 piste creer_piste();
 parking creer_parking();
 ciel creer_ciel();
+
+#endif // PISTES_H
