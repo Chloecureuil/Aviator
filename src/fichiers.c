@@ -29,16 +29,17 @@ int sauvegarde_fichier_piste(piste* tab_piste[3]){
             int categ=(int)tab_piste[i]->cat_piste;
             if(fprintf(fichier,"Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", tab_piste[i]->id, tab_piste[i]->longueur, tab_piste[i]->limite, categ)>0){
                 //fonction pour ecrire les avions
-                printf("aaaa");
             }else{
                 printf("erreur");
                 return -1;
             }
         }
     }
+    fclose(fichier);
+    return 0;
 }
 
-piste* chargement_fichier_piste(piste* tab_piste[3]){
+void chargement_fichier_piste(piste* tab_piste[3]){
     FILE* fichier=fopen("./txt/pistes.txt", "r");
     if (fichier!=NULL){
         int categorie;
