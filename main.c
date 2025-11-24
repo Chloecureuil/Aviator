@@ -7,9 +7,7 @@
 
 int main(){
   avion* avion_1 = creer_avion();
-  affichage();
   Liste_Avion liste = creer_liste_avion();
   liste = ajout_fin(liste, avion_1);
-  
   return 0;
 }
