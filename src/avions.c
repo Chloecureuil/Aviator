@@ -1,11 +1,15 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "../include/avions.h"
+#include <assert.h>
 
 avion* creer_avion()
 {
-    avion *av = malloc(sizeof(avion));
+    avion *av = calloc(1, sizeof(avion));
+    assert(av != NULL);
     int cat = -1;
+    av->prec = NULL;
+    av->suiv = NULL;
     printf("Vous souhaitez saisir un nouvel avion\n");
     printf("Id de l'avion ?\n");
     scanf("%d", &av->id);

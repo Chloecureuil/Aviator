@@ -4,11 +4,12 @@
 #include "avions.h"
 #include "pistes.h"
 
-typedef struct Liste_Avion {    
+typedef struct Liste_Avion Liste_Avion;
+struct Liste_Avion {    
     int nb_elements;
     avion* premier;
     avion* dernier;
-} Liste_Avion;
+};
 
 void affiche_liste_parking(parking park);
 void affiche_liste_piste(piste pist);

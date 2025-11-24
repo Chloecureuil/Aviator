@@ -1,4 +1,5 @@
 #include "avions.h"
+#include "listes.h"
 
 typedef enum {
     GRAND,
@@ -11,19 +12,17 @@ typedef struct Piste {
     float longueur;
     Categorie_piste cat_piste;
     int limite;
-    avion* premier_avion;
-    avion* dernier_avion;
+    int est_occupee;
+    Liste_Avion liste_piste;
 } piste;
 
 typedef struct Parking {
     int limite;
-    avion* premier_avion;
-    avion* dernier_avion;
+    Liste_Avion liste_parking;
 } parking;
 
 typedef struct Ciel {
-    avion* premier_avion;
-    avion* dernier_avion;
+    Liste_Avion liste_ciel;
 } ciel;
 
 piste* creer_piste(Categorie_piste cat_piste); 
