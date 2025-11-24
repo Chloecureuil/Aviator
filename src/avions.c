@@ -1,12 +1,17 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 #include "../include/avions.h"
 
 avion creer_avion()
 {
     avion *av = malloc(sizeof(avion));
     int cat = -1;
+    char nom_avion[50];
     printf("Vous souhaitez saisir un nouvel avion\n");
+    printf("Nom de l'avion : ");
+    scanf("%s", nom_avion);
+    strcpy(av->nom, nom_avion);
     printf("Id de l'avion ?\n");
     scanf("%d", &av->id);
     printf("Nombre de passager possible?\n");
