@@ -1,7 +1,7 @@
 # Makefile
 
 main: main.o affichage.o avions.o fichiers.o listes.o pistes.o verifs.o
-	gcc -o main main.o affichage.o  avions.o  fichiers.o  listes.o  pistes.o  verifs.o
+	gcc -o main main.o affichage.o avions.o fichiers.o listes.o pistes.o verifs.o
 
 main.o: main.c
 	gcc -c main.c
