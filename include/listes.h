@@ -4,13 +4,20 @@
 #include "avions.h"
 #include "pistes.h"
 
+typedef struct Liste_Avion {    
+    int nb_elements;
+    avion* premier;
+    avion* dernier;
+} Liste_Avion;
+
 void affiche_liste_parking(parking park);
 void affiche_liste_piste(piste pist);
 void affiche_liste_ciel(ciel c);
 
-avion* creer_liste_avion();
-avion* changement_liste (avion* liste_depart, avion* liste_arrivee);
-avion* suprr_debut(avion* liste); // normalement comportement file
-avion* ajout_fin(avion* liste);
+Liste_Avion creer_liste_avion();
+Liste_Avion changement_liste (avion* liste_depart, avion* liste_arrivee);
+Liste_Avion suprr_debut(avion* liste); // normalement comportement file
+Liste_Avion ajout_fin(avion* liste);
+
 
 #endif // LISTES_H
