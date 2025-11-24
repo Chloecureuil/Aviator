@@ -5,6 +5,6 @@
 int main(){
 
   affichage();
-
+  chargement_fichier_piste("txt/test.txt");
     return 0;
 }

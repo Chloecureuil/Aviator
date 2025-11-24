@@ -3,12 +3,18 @@
 
 #include "avions.h"
 #include "pistes.h"
+#include "listes.h"
 
-int sauvegarde_fichier_avion(avion* liste);
-avion* chargement_fichier_avion(avion* liste);
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int sauvegarde_fichier_avion(avion* liste, char nom_fichier);
+avion* chargement_fichier_avion(FILE* fichier);
 
 int sauvegarde_fichier_piste(avion* liste, char nom_fichier);
-avion* chargement_fichier_piste(avion* liste, char nom_fichier);
+piste chargement_fichier_piste( char nom_fichier);
+//piste chargement_fichier_piste(piste piste_a_remplir, char nom_fichier);
 
 // int sauvegarde_fichier_ciel(avion* liste, char nom_fichier);
 // avion* chargement_fichier_ciel(avion* liste, char nom_fichier);
