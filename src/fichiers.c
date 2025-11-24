@@ -20,9 +20,22 @@ int sauvegarde_fichier_avion(avion* liste,char nom_fichier){
     return new_avion;
 }*/
 
-int sauvegarde_fichier_piste(avion* liste, char nom_fichier){
+
+// ATTENTION A MODIFIER POUR EST_OCCUPER ET POUR CHANGER LES PREMIER ET DERNIERS AVIONS (valable pour les deux fonctions btw)
+int sauvegarde_fichier_piste(piste* tab_piste[3]){
     FILE* fichier=fopen("./txt/pistes.txt", "w");
-    
+    if (fichier!=NULL){
+        for(int i=0; i!=3; i++){
+            int categ=(int)tab_piste[i]->cat_piste;
+            if(fprintf(fichier,"Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", tab_piste[i]->id, tab_piste[i]->longueur, tab_piste[i]->limite, categ)>0){
+                //fonction pour ecrire les avions
+                printf("aaaa");
+            }else{
+                printf("erreur");
+                return -1;
+            }
+        }
+    }
 }
 
 piste* chargement_fichier_piste(piste* tab_piste[3]){

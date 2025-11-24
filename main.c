@@ -22,6 +22,7 @@ int main(){
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste);
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste);
 
+  sauvegarde_fichier_piste(tab);
 
   affichage();
 

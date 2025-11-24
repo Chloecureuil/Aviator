@@ -1,2 +1,3 @@
-Piste: id: 0 , longueur: 300 , limite: 65 , categorie: 1
-Piste: id: 2 , longueur: 600 , limite: 54 , categorie: 2
+Piste: id: 34 , longueur: 3000.000000 , limite: 10, categorie: 0 
+Piste: id: 35 , longueur: 3000.000000 , limite: 10, categorie: 0 
+Piste: id: 5 , longueur: 3000.000000 , limite: 10, categorie: 0 
