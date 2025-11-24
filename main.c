@@ -2,11 +2,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include "include/affichage.h"
+#include "include/listes.h"
 #include "include/avions.h"
-int main(){
 
+int main(){
   avion avion_1 =creer_avion();
   affichage();
-
-    return 0;
+  creer_liste_avion();
+  return 0;
 }
