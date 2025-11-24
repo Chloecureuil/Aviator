@@ -3,8 +3,8 @@
 #include <string.h>
 #include "include/affichage.h"
 int main(){
-  
-    affichage();
+
+  affichage();
 
     return 0;
 }
