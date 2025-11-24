@@ -4,21 +4,6 @@
 #include "../include/affichage.h"
 #include <time.h>
 
-<<<<<<< Updated upstream
-void affichage()
-{
-    int compteur = 0;
-    for (int i = 0; i < 3; i++)
-    { // Pour chaque piste
-        printf("\x1b[4mPiste %d :\x1b[0m\n\n", i + 1);
-        for (int j = 0; j < 10; j++)
-        {
-            for (int k = 0; k < 2; k++)
-            {
-                compteur++;
-                if (compteur < 10)
-                {
-=======
 void affichage_principale(){
     printf("======================================================\n");
     printf("\x1b[36mAEROPORT INTERNATIONAL DE TOULON - MONITORING\x1b[0m\n");
@@ -198,7 +183,6 @@ void affichage_liste_avions(){
             for(int k=0; k<2; k++){
                 compteur ++;
                 if(compteur < 10){
->>>>>>> Stashed changes
                     printf("\x1b[1m|\x1b[0m");
                     // Condition pour changer la couleur de l'avion en fonction de son état
                     printf(" 0%d : Avion ", compteur);
