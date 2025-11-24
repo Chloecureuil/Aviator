@@ -1,1 +1,2 @@
 Piste: id: 0 , longueur: 300 , limite: 65 , categorie: 1
+Piste: id: 2 , longueur: 600 , limite: 54 , categorie: 2

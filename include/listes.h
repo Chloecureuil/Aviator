@@ -19,5 +19,4 @@ Liste_Avion changement_liste (Liste_Avion liste_depart, Liste_Avion liste_arrive
 Liste_Avion suprr_debut(Liste_Avion liste); // normalement comportement file
 Liste_Avion ajout_fin(Liste_Avion liste, avion* a);
 
-
 #endif // LISTES_H
