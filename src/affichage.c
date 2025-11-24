@@ -24,6 +24,7 @@ void affichage_principale(){
     printf("SYSTEME AUTOMATISE : Mise a jour toutes les 5 secondes\n");
     printf("======================================================\n");
 }
+
 void affiche_date_heure(){
     time_t maintenant;
     struct tm *infoTemps;
@@ -51,7 +52,7 @@ void affichage_petite_piste(){
             if(compteur < 10){
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" 0%d : Avion ", compteur);
+                printf(" 0%d : ", compteur);
             }
             else{
                 printf("\x1b[1m|\x1b[0m");

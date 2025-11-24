@@ -15,6 +15,7 @@ typedef enum {
 typedef struct avion avion;
 struct avion{
     int id;
+    char nom;
     Categorie_avion cat_avion;
     Etat etat;
     int nb_passagers;
