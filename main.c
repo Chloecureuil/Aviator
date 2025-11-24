@@ -11,14 +11,16 @@ int main(){
   piste* piste_2=creer_piste(GRAND);
   piste* piste_3=creer_piste(GRAND);
 
-  piste_1=chargement_fichier_piste(piste_1);
-  piste_2=chargement_fichier_piste(piste_2);
-  piste_3=chargement_fichier_piste(piste_3);
+  piste* tab[3];
+  tab[0]=piste_1;
+  tab[1]=piste_2;
+  tab[2]=piste_3;
 
-  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", piste_1->id, piste_1->longueur, piste_1->limite, piste_1->cat_piste);
-  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", piste_2->id, piste_2->longueur, piste_2->limite, piste_2->cat_piste);
-  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", piste_3->id, piste_3->longueur, piste_3->limite, piste_3->cat_piste);
-  
+  chargement_fichier_piste(tab);
+
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste);
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste);
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste);
 
 
   affichage();

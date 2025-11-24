@@ -13,7 +13,7 @@ int sauvegarde_fichier_avion(avion* liste, char nom_fichier);
 avion* chargement_fichier_avion(FILE* fichier);
 
 int sauvegarde_fichier_piste(avion* liste, char nom_fichier);
-piste* chargement_fichier_piste(piste* piste_a_remplir);
+piste* chargement_fichier_piste(piste* tab_piste[3]);
 //piste chargement_fichier_piste(piste piste_a_remplir, char nom_fichier);
 
 // int sauvegarde_fichier_ciel(avion* liste, char nom_fichier);
