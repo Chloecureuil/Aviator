@@ -22,8 +22,6 @@ int main(){
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
 
-  tab[2]->cat_piste=PETIT;
-
   //sauvegarde_fichier_piste(tab);
 
   //avion avion_1 =creer_avion();
