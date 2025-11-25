@@ -56,12 +56,8 @@ void affichage_petite_piste(piste* piste1){
             compteur ++;
             if(compteur < 10){
                 printf("\x1b[1m|\x1b[0m");
-                // Condition pour changer la couleur de l'avion en fonction de son état
-<<<<<<< Updated upstream
-                printf(" 0%d : ", compteur);
-=======
+                // Condition pour changer la couleur de l'avion en fonction de son état=
                 printf(" 0%d : %s ", compteur, piste1->premier_avion->nom);
->>>>>>> Stashed changes
             }
             else{
                 printf("\x1b[1m|\x1b[0m");
