@@ -28,10 +28,6 @@ typedef struct Ciel {
     Liste_Avion liste_ciel;
 } ciel;
 
-void affiche_liste_parking(parking park);
-void affiche_liste_piste(piste pist);
-void affiche_liste_ciel(ciel c);
-
 piste* creer_piste(Categorie_piste cat_piste); 
 // Crée une piste choisie au lieu de toutes les créer en même temps
 parking* creer_parking(); // On pourrais aussi faire dépendre la limite du parking au input de l'utilisateur, à voir

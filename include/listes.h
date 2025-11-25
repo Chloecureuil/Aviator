@@ -3,12 +3,11 @@
 
 #include "avions.h"
 
-typedef struct Liste_Avion Liste_Avion;
-struct Liste_Avion {    
+typedef struct Liste_Avion {    
     int nb_elements;
     avion* premier;
     avion* dernier;
-};
+} Liste_Avion;
 
 
 Liste_Avion creer_liste_avion();
