@@ -17,14 +17,14 @@ int main(){
   tab[2]=piste_3;
 
   chargement_fichier_piste(tab);
-
+  
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
 
   tab[2]->cat_piste=PETIT;
 
-  sauvegarde_fichier_piste(tab);
+  //sauvegarde_fichier_piste(tab);
 
   //avion avion_1 =creer_avion();
   //system("cls");  // Efface la console Windows
