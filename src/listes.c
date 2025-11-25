@@ -9,8 +9,7 @@ Liste_Avion creer_liste_avion(){
 }
 
 Liste_Avion ajout_fin(Liste_Avion liste, avion* a){
-    a->prec = liste.dernier;
-    a->suiv = NULL;
+    assert(a != NULL);
     if (liste.dernier != NULL) {
         liste.dernier->suiv = a;
     }
@@ -18,6 +17,7 @@ Liste_Avion ajout_fin(Liste_Avion liste, avion* a){
     if (liste.premier == NULL) {
         liste.premier = a;
     }
+    a->suiv = NULL;
     liste.nb_elements++;
     return liste;
 }

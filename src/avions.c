@@ -5,7 +5,7 @@
 
 avion* creer_avion()
 {
-    avion *av = calloc(1, sizeof(avion));
+    avion *av = malloc(sizeof(avion));
     assert(av != NULL);
     int cat = -1;
     av->prec = NULL;
@@ -41,6 +41,7 @@ avion* creer_avion()
     printf("|Son état est %s\n", etat_to_string(av->etat));
     printf("|Le nombre de passager est %d\n", av->nb_passagers);
     printf("______________________________\n");
+    return av;
 }
 
 const char *etat_to_string(Etat e)

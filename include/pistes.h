@@ -1,6 +1,7 @@
 #include "avions.h"
 #include "listes.h"
 
+
 typedef enum {
     GRAND,
     MOYEN,
@@ -24,6 +25,10 @@ typedef struct Parking {
 typedef struct Ciel {
     Liste_Avion liste_ciel;
 } ciel;
+
+void affiche_liste_parking(parking park);
+void affiche_liste_piste(piste pist);
+void affiche_liste_ciel(ciel c);
 
 piste* creer_piste(Categorie_piste cat_piste); 
 // Crée une piste choisie au lieu de toutes les créer en même temps
