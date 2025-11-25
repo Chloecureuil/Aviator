@@ -2,12 +2,16 @@
 #include <stdio.h>
 #include <string.h>
 #include "../include/avions.h"
+#include <assert.h>
 
-avion creer_avion()
+avion* creer_avion()
 {
     avion *av = malloc(sizeof(avion));
+    assert(av != NULL);
     int cat = -1;
     char nom_avion[50];
+    av->prec = NULL;
+    av->suiv = NULL;
     printf("Vous souhaitez saisir un nouvel avion\n");
     printf("Nom de l'avion : ");
     scanf("%s", nom_avion);
@@ -42,6 +46,7 @@ avion creer_avion()
     printf("|Son état est %s\n", etat_to_string(av->etat));
     printf("|Le nombre de passager est %d\n", av->nb_passagers);
     printf("______________________________\n");
+    return av;
 }
 
 const char *etat_to_string(Etat e)
