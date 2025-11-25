@@ -2,17 +2,21 @@
 #include <stdio.h>
 #include <string.h>
 #include "../include/avions.h"
+#include <assert.h>
 
-avion creer_avion()
+avion* creer_avion()
 {
     avion *av = malloc(sizeof(avion));
+    assert(av != NULL);
     int cat = -1;
     char nom_avion[50];
+    av->prec = NULL;
+    av->suiv = NULL;
     printf("Vous souhaitez saisir un nouvel avion\n");
     printf("Nom de l'avion : ");
     scanf("%s", nom_avion);
-    strcpy(&av->nom, nom_avion);
-    printf("Id de l'avion : ");
+    strcpy(av->nom, nom_avion);
+    printf("Id de l'avion ?\n");
     scanf("%d", &av->id);
     printf("Nombre de passager possible : ");
     scanf("%d", &av->nb_passagers);
@@ -35,14 +39,14 @@ avion creer_avion()
 
     } while (cat != 1 && cat != 2 && cat != 3);
     av->etat = SOL;
-    printf("-----------------------------\n");
-    printf("Vous avez ajouter un avion\n");
-    printf("Son nom est : \033[95m %s \033[0m\n", &av->nom);
-    printf("Son ID est : \033[95m %d \033[0m\n", av->id);
-    printf("Sa categorie est : \033[95m %s \033[0m\n", categorie_to_string(av->cat_avion));
-    printf("Son etat est : \033[95m %s \033[0m\n", etat_to_string(av->etat));
-    printf("Le nombre de passager est : \033[95m %d \033[0m\n", av->nb_passagers);
-    printf("-----------------------------\n");
+    printf("______________________________\n");
+    printf("|Vous avez ajouter un avion\n");
+    printf("|Son ID est %d\n", av->id);
+    printf("|Sa catégorie est %s\n", categorie_to_string(av->cat_avion));
+    printf("|Son état est %s\n", etat_to_string(av->etat));
+    printf("|Le nombre de passager est %d\n", av->nb_passagers);
+    printf("______________________________\n");
+    return av;
 }
 
 const char *etat_to_string(Etat e)

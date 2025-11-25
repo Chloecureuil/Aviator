@@ -6,15 +6,14 @@
 #include "include/listes.h"
 #include "include/avions.h"
 
-int main(){
+int main(int argc, char **argv){
   system("clear");  // Efface la console Linux/Unix  
-  avion avion_1 = creer_avion();
-  creer_liste_avion();
-  sleep(3);
-  system("clear");
+  Liste_Avion liste = creer_liste_avion();
+  avion* a = creer_avion();
+  liste = ajout_fin(liste, a);
+  printf("Avion ID dans la liste: %d\n", liste.premier->id);
+  liste = suprr_debut(liste);
+  printf("Nombre d'avions après suppression: %d\n", liste.nb_elements);
   affichage_principale();
-  // affichage_liste_avions();
-
-  
   return 0;
 }
