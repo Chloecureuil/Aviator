@@ -6,7 +6,7 @@
 #include "include/listes.h"
 #include "include/avions.h"
 
-int main(){
+int main(int argc, char **argv){
   piste* piste_1=creer_piste(GRAND);
   piste* piste_2=creer_piste(GRAND);
   piste* piste_3=creer_piste(GRAND);
@@ -32,6 +32,11 @@ int main(){
   creer_liste_avion();
   // affichage_liste_avions();
 
-  
+  Liste_Avion liste = creer_liste_avion();
+  avion* a = creer_avion();
+  liste = ajout_fin(liste, a);
+  printf("Avion ID dans la liste: %d\n", liste.premier->id);
+  liste = suprr_debut(liste);
+  printf("Nombre d'avions après suppression: %d\n", liste.nb_elements);
   return 0;
 }
