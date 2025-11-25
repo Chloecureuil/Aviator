@@ -57,12 +57,12 @@ void affichage_petite_piste(piste* piste1){
             if(compteur < 10){
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état=
-                printf(" 0%d : %s ", compteur, piste1->premier_avion->nom);
+                printf(" 0%d : %s ", compteur, piste1->liste_piste.premier->nom);
             }
             else{
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" %d : %s ", compteur, piste1->premier_avion->nom);
+                printf(" %d : %s ", compteur, piste1->liste_piste.premier->nom);
             }
         }
         printf("\x1b[1m|\x1b[0m");
@@ -82,12 +82,12 @@ void affichage_moyenne_piste(piste* piste2){
             if(compteur < 10){
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" 0%d : %s ", compteur, piste2->premier_avion->nom);
+                printf(" 0%d : %s ", compteur, piste2->liste_piste.premier->nom);
             }
             else{
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" %d : %s ", compteur, piste2->premier_avion->nom);
+                printf(" %d : %s ", compteur, piste2->liste_piste.premier->nom);
             }
         }
         printf("\x1b[1m|\x1b[0m");
@@ -107,12 +107,12 @@ void affichage_grande_piste(piste* piste3){
             if(compteur < 10){
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" 0%d : %s ", compteur, piste3->premier_avion->nom);
+                printf(" 0%d : %s ", compteur, piste3->liste_piste.premier->nom);
             }
             else{
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" %d : %s ", compteur, piste3->premier_avion->nom);
+                printf(" %d : %s ", compteur, piste3->liste_piste.premier->nom);
             }
         }
         printf("\x1b[1m|\x1b[0m");
@@ -131,12 +131,12 @@ void affiche_liste_parking(parking park){
             if(compteur < 10){
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" 0%d : %s ", compteur, park.premier_avion->nom);
+                printf(" 0%d : %s ", compteur, park.liste_parking.premier->nom);
             }
             else{
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" %d : %s ", compteur, park.premier_avion->nom);
+                printf(" %d : %s ", compteur, park.liste_parking.premier->nom);
             }
         }
         printf("\x1b[1m|\x1b[0m");
@@ -145,7 +145,7 @@ void affiche_liste_parking(parking park){
     printf("\n");
 }
 
-void affiche_liste_ciel(ciel ciel){
+void affiche_liste_ciel(ciel* ciel){
     printf("\x1b[4m AVIONS EN VOL \x1b[0m\n\n");
     ciel = *creer_ciel();
     int compteur = 0;
@@ -155,12 +155,12 @@ void affiche_liste_ciel(ciel ciel){
             if(compteur < 10){
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" 0%d : %s ", compteur, ciel.premier_avion->nom);
+                printf(" 0%d : %s ", compteur, ciel.liste_ciel.premier->nom);
             }
             else{
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" %d : %s ", compteur, ciel.premier_avion->nom);
+                printf(" %d : %s ", compteur, ciel.liste_ciel.premier->nom);
             }
         }
         printf("\x1b[1m|\x1b[0m");
