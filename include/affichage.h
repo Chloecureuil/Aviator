@@ -1,13 +1,13 @@
 #ifndef AFFICHAGE_H
 #define AFFICHAGE_H
-
+#include "pistes.h"
 void affichage_principale();
 void affiche_date_heure();
-void affichage_petite_piste();
-void affichage_moyenne_piste();
-void affichage_grande_piste();
-void affichage_parking();
-void affichage_ciel();
+void affichage_petite_piste(piste* piste1);
+void affichage_moyenne_piste(piste* piste2);
+void affichage_grande_piste(piste* piste3);
+void affiche_liste_parking(parking park);
+void affiche_liste_ciel(ciel ciel);
 void affichage_liste_avions();
 
 #endif // AFFICHAGE_H
