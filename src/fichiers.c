@@ -20,8 +20,6 @@ int sauvegarde_fichier_avion(avion* liste,char nom_fichier){
     return new_avion;
 }*/
 
-
-// ATTENTION A MODIFIER POUR EST_OCCUPER ET POUR CHANGER LES PREMIER ET DERNIERS AVIONS (valable pour les deux fonctions btw)
 int sauvegarde_fichier_piste(piste* tab_piste[3]){
     FILE* fichier=fopen("./txt/pistes.txt", "w");
     if (fichier!=NULL){
@@ -44,14 +42,15 @@ void chargement_fichier_piste(piste* tab_piste[3]){
     if (fichier!=NULL){
         int categorie;
         int i=0;
-        bool occup;
+        int occup;
         while(fgetc(fichier)>0){
             fseek(fichier,-1,SEEK_CUR);
             if(fgetc(fichier)==80){
                 fseek(fichier,-1,SEEK_CUR);
                 fscanf(fichier,"Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", &tab_piste[i]->id, &tab_piste[i]->longueur, &tab_piste[i]->limite, &categorie, &occup);
-                tab_piste[i]->cat_piste=(Categorie_piste)categorie;
-                tab_piste[i]->est_occupee=occup;
+                tab_piste[i]->cat_piste=categorie;
+                printf("catégorie piste:%d\n", categorie);
+                tab_piste[i]->est_occupee=(bool)occup;
                 i++;
             }
         }  
