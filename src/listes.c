@@ -37,3 +37,8 @@ Liste_Avion suprr_debut(Liste_Avion liste){
     liste.nb_elements--;
     return liste;
 }
+
+
+// Liste_Avion changement_liste (Liste_Avion liste_depart, Liste_Avion liste_arrivee){
+
+// }
