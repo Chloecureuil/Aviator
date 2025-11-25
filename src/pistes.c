@@ -23,8 +23,8 @@ piste* creer_piste(Categorie_piste cat_piste){
             break;
         }
     nouv_piste->cat_piste = cat_piste;
-    nouv_piste->premier_avion = NULL;
-    nouv_piste->dernier_avion = NULL;
+    nouv_piste->est_occupee = false;
+    nouv_piste->liste_piste = creer_liste_avion();
     return nouv_piste;
 }
 
@@ -32,15 +32,13 @@ parking* creer_parking(){
     parking* nouv_parking = (parking*) calloc(1, sizeof(parking));
     assert(nouv_parking != NULL);
     nouv_parking->limite = 20;
-    nouv_parking->premier_avion = NULL;
-    nouv_parking->dernier_avion = NULL;
+    nouv_parking->liste_parking = creer_liste_avion();
     return nouv_parking;
 }
 
 ciel* creer_ciel(){
     ciel* nouv_ciel = (ciel*) calloc(1, sizeof(ciel));
     assert(nouv_ciel != NULL);
-    nouv_ciel->premier_avion = NULL;
-    nouv_ciel->dernier_avion = NULL;
+    nouv_ciel->liste_ciel = creer_liste_avion();
     return nouv_ciel;
 }

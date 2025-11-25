@@ -1,3 +1,3 @@
-Piste: id: 11 , longueur: 3000.000000 , limite: 10, categorie: 0 
-Piste: id: 4 , longueur: 3000.000000 , limite: 10, categorie: 0 
-Piste: id: 7 , longueur: 3000.000000 , limite: 10, categorie: 0 
+Piste: id: 55 , longueur: 3000.000000 , limite: 10, categorie: 0, occuper:1 
+Piste: id: 33 , longueur: 3000.000000 , limite: 10, categorie: 0, occuper:0 
+Piste: id: 666 , longueur: 3000.000000 , limite: 10, categorie: 0, occuper:0 

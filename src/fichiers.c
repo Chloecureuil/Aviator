@@ -27,7 +27,7 @@ int sauvegarde_fichier_piste(piste* tab_piste[3]){
     if (fichier!=NULL){
         for(int i=0; i!=3; i++){
             int categ=(int)tab_piste[i]->cat_piste;
-            if(fprintf(fichier,"Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", tab_piste[i]->id, tab_piste[i]->longueur, tab_piste[i]->limite, categ)>0){
+            if(fprintf(fichier,"Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab_piste[i]->id, tab_piste[i]->longueur, tab_piste[i]->limite, categ, tab_piste[i]->est_occupee)>0){
                 //fonction pour ecrire les avions
             }else{
                 printf("erreur");
@@ -44,12 +44,14 @@ void chargement_fichier_piste(piste* tab_piste[3]){
     if (fichier!=NULL){
         int categorie;
         int i=0;
+        bool occup;
         while(fgetc(fichier)>0){
             fseek(fichier,-1,SEEK_CUR);
             if(fgetc(fichier)==80){
                 fseek(fichier,-1,SEEK_CUR);
-                fscanf(fichier,"Piste: id: %d , longueur: %f , limite: %d, categorie: %d \n", &tab_piste[i]->id, &tab_piste[i]->longueur, &tab_piste[i]->limite, &categorie);
+                fscanf(fichier,"Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", &tab_piste[i]->id, &tab_piste[i]->longueur, &tab_piste[i]->limite, &categorie, &occup);
                 tab_piste[i]->cat_piste=(Categorie_piste)categorie;
+                tab_piste[i]->est_occupee=occup;
                 i++;
             }
         }  
