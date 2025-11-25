@@ -17,6 +17,7 @@ Liste_Avion chargement_fichier_avion(FILE* fichier, Liste_Avion liste){
             nv_avion->suiv=NULL;
             nv_avion->cat_avion=(Categorie_avion)categorie;
             nv_avion->etat=(Etat)etat;
+            liste=ajout_fin(liste,nv_avion);
             printf("%s: id: %d categorie: %d etat:%d passagers:%d ;\n",nv_avion->nom, nv_avion->id, nv_avion->cat_avion, nv_avion->etat, nv_avion->nb_passagers);
         }
         else{
@@ -57,7 +58,8 @@ void chargement_fichier_piste(piste* tab_piste[3]){
                 fscanf(fichier,"Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", &tab_piste[i]->id, &tab_piste[i]->longueur, &tab_piste[i]->limite, &categorie, &occup);
                 tab_piste[i]->cat_piste=categorie;
                 tab_piste[i]->est_occupee=(bool)occup;
-                chargement_fichier_avion(fichier,tab_piste[i]->liste_piste);
+                tab_piste[i]->liste_piste=creer_liste_avion();
+                tab_piste[i]->liste_piste=chargement_fichier_avion(fichier,tab_piste[i]->liste_piste);
                 i++;
                 printf("\n");
             }
