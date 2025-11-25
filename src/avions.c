@@ -18,11 +18,11 @@ avion* creer_avion()
     strcpy(av->nom, nom_avion);
     printf("Id de l'avion ?\n");
     scanf("%d", &av->id);
-    printf("Nombre de passager possible?\n");
+    printf("Nombre de passager possible : ");
     scanf("%d", &av->nb_passagers);
     do
     {
-        printf("Catégorie de l'avion ? (1) Ligne (2)Affaire (3)Leger\n");
+        printf("Categorie de l'avion ? (1) Ligne (2) Affaire (3) Leger : ");
         scanf("%d", &cat);
         switch (cat)
         {
