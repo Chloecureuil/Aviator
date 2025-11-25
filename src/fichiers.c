@@ -4,7 +4,7 @@ int sauvegarde_fichier_avion(avion* liste,char nom_fichier){
     
 }
 
-Liste_Avion chargement_fichier_avion(FILE* fichier, Liste_Avion liste){
+avion* chargement_fichier_avion(FILE* fichier, Liste_Avion liste){
     avion* nv_avion=malloc(sizeof(avion));
     int etat;
     int categorie;
@@ -12,14 +12,22 @@ Liste_Avion chargement_fichier_avion(FILE* fichier, Liste_Avion liste){
         fseek(fichier,-1,SEEK_CUR);
         if(fgetc(fichier)!=80){
             fseek(fichier,-1,SEEK_CUR);
+            printf("caractere choper:%d ",fgetc(fichier));
+            fseek(fichier,-1,SEEK_CUR);
+            printf("position:%ld\n",ftell(fichier));
             fscanf(fichier,"Nom: %s , id: %d categorie: %d etat:%d passagers:%d ;\n",nv_avion->nom, &nv_avion->id, &categorie, &etat, &nv_avion->nb_passagers);
             nv_avion->prec=NULL;
             nv_avion->suiv=NULL;
             nv_avion->cat_avion=(Categorie_avion)categorie;
             nv_avion->etat=(Etat)etat;
+            printf("%s: id: %d categorie: %d etat:%d passagers:%d ;\n",nv_avion->nom, nv_avion->id, nv_avion->cat_avion, nv_avion->etat, nv_avion->nb_passagers);
+
+            
+        }
+        else{
+            return NULL;
         }
     }
-    return liste;
 }
 
 int sauvegarde_fichier_piste(piste* tab_piste[3]){
@@ -54,7 +62,7 @@ void chargement_fichier_piste(piste* tab_piste[3]){
                 tab_piste[i]->cat_piste=categorie;
                 tab_piste[i]->est_occupee=(bool)occup;
                 printf("\n\nAVIONS:\n");
-                tab[i]->liste_piste=chargement_fichier_avion(fichier,tab_piste[i]->liste_piste);
+                chargement_fichier_avion(fichier,tab_piste[i]->liste_piste);
                 i++;
                 printf("\n");
             }
