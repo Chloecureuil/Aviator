@@ -7,7 +7,8 @@
 #include "include/avions.h"
 
 int main(int argc, char **argv){
-  system("clear");  // Efface la console Linux/Unix  
+  system("clear");  // Efface la console Linux/Unix 
+  system("cls");    // Efface la console Windows 
   Liste_Avion liste = creer_liste_avion();
   avion* a = creer_avion();
   liste = ajout_fin(liste, a);

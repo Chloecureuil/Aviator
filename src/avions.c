@@ -16,9 +16,9 @@ avion* creer_avion()
     printf("Nom de l'avion : ");
     scanf("%s", nom_avion);
     strcpy(av->nom, nom_avion);
-    printf("Id de l'avion ?\n");
+    printf("Id de l'avion : ");
     scanf("%d", &av->id);
-    printf("Nombre de passager possible : ");
+    printf("Nombre de passagers possibles : ");
     scanf("%d", &av->nb_passagers);
     do
     {
@@ -39,13 +39,13 @@ avion* creer_avion()
 
     } while (cat != 1 && cat != 2 && cat != 3);
     av->etat = SOL;
-    printf("______________________________\n");
-    printf("|Vous avez ajouter un avion\n");
-    printf("|Son ID est %d\n", av->id);
-    printf("|Sa catégorie est %s\n", categorie_to_string(av->cat_avion));
-    printf("|Son état est %s\n", etat_to_string(av->etat));
-    printf("|Le nombre de passager est %d\n", av->nb_passagers);
-    printf("______________________________\n");
+    printf("----------------------------\n");
+    printf("Vous avez ajoute un avion !\n");
+    printf("Son ID est : \x1b[36m%d\x1b[0m\n", av->id);
+    printf("Sa categorie est : \x1b[36m%s\x1b[0m\n", categorie_to_string(av->cat_avion));
+    printf("Son etat est : \x1b[36m%s\x1b[0m\n", etat_to_string(av->etat));
+    printf("Il y a \x1b[36m%d\x1b[0m passagers.\n", av->nb_passagers);
+    printf("----------------------------\n");
     return av;
 }
 
