@@ -9,7 +9,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int sauvegarde_fichier_avion(avion* liste, char nom_fichier);
+int sauvegarde_fichier_avion(Liste_Avion liste, FILE* fichier);
 Liste_Avion chargement_fichier_avion(FILE* fichier);
 
 int sauvegarde_fichier_piste(piste* tab_piste[3]); //retourne 0 si marche, -1 si marche pas

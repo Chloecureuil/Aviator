@@ -11,13 +11,6 @@ int main(int argc, char **argv){
   piste* piste_2=creer_piste(GRAND);
   piste* piste_3=creer_piste(GRAND);
 
-  piste* a= creer_piste(PETIT);
-  a->liste_piste=creer_liste_avion();
-  a->liste_piste=ajout_fin(a->liste_piste,creer_avion());
-  a->liste_piste=ajout_fin(a->liste_piste,creer_avion());
-  a->liste_piste=ajout_fin(a->liste_piste,creer_avion());
-  debug_afficher_liste_avion(a->liste_piste);
-
   piste* tab[3];
   tab[0]=piste_1;
   tab[1]=piste_2;
@@ -34,14 +27,10 @@ int main(int argc, char **argv){
 
   tab[2]->cat_piste=PETIT;
 
+  tab[1]->liste_piste=ajout_fin(tab[1]->liste_piste,creer_avion());
 
-  /*printf("Piste 1\n");
-  debug_afficher_liste_avion(tab[0]->liste_piste);
-  printf("Piste 2\n");
-  debug_afficher_liste_avion(tab[1]->liste_piste);
-  printf("Piste 3\n");
-  debug_afficher_liste_avion(tab[2]->liste_piste);*/
-  //sauvegarde_fichier_piste(tab);
+  sauvegarde_fichier_piste(tab);
+
 
   //avion avion_1 =creer_avion();
   //system("cls");  // Efface la console Windows

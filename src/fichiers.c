@@ -1,7 +1,14 @@
 #include "../include/fichiers.h"
 
-int sauvegarde_fichier_avion(avion* liste,char nom_fichier){
-    
+int sauvegarde_fichier_avion(Liste_Avion liste, FILE* fichier){
+    avion* temp=liste.premier;
+    Categorie_avion categ;
+    while(temp!=NULL){
+        categ=(int)temp->cat_avion;
+        fprintf(fichier,"%s , id: %d categorie: %d etat:%d passagers:%d ;\n",temp->nom, temp->id, categ, temp->etat, temp->nb_passagers);
+        temp=temp->suiv;
+    }
+    return 1;
 }
 
 Liste_Avion chargement_fichier_avion(FILE* fichier){ //problème ici
@@ -10,10 +17,11 @@ Liste_Avion chargement_fichier_avion(FILE* fichier){ //problème ici
     int categorie;
     while(fgetc(fichier)>0){
         fseek(fichier,-1,SEEK_CUR);
-        if(fgetc(fichier)!=80){
+        int caract=fgetc(fichier);
+        if(caract!=80){
             fseek(fichier,-1,SEEK_CUR);
             avion* nv_avion=malloc(sizeof(avion));
-            fscanf(fichier,"Nom: %s , id: %d categorie: %d etat:%d passagers:%d ;\n",nv_avion->nom, &nv_avion->id, &categorie, &etat, &nv_avion->nb_passagers);
+            fscanf(fichier,"%s , id: %d categorie: %d etat:%d passagers:%d ;\n",nv_avion->nom, &nv_avion->id, &categorie, &etat, &nv_avion->nb_passagers);
             nv_avion->prec=NULL;
             nv_avion->suiv=NULL;
             nv_avion->cat_avion=(Categorie_avion)categorie;
@@ -30,11 +38,14 @@ Liste_Avion chargement_fichier_avion(FILE* fichier){ //problème ici
 
 int sauvegarde_fichier_piste(piste* tab_piste[3]){
     FILE* fichier=fopen("./txt/pistes.txt", "w");
+    printf("sauv piste");
     if (fichier!=NULL){
         for(int i=0; i!=3; i++){
             int categ=(int)tab_piste[i]->cat_piste;
             if(fprintf(fichier,"Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab_piste[i]->id, tab_piste[i]->longueur, tab_piste[i]->limite, categ, tab_piste[i]->est_occupee)>0){
-                //fonction pour ecrire les avions
+                if(sauvegarde_fichier_avion(tab_piste[i]->liste_piste, fichier)==-1){
+                    return -1;
+                }
             }
             else{
                 printf("erreur");
