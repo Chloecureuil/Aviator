@@ -27,7 +27,8 @@ int main(int argc, char **argv){
 
   tab[2]->cat_piste=PETIT;
 
-  tab[1]->liste_piste=ajout_fin(tab[1]->liste_piste,creer_avion());
+  //tab[1]->liste_piste=ajout_fin(tab[1]->liste_piste,creer_avion());
+  //tab[0]->liste_piste=ajout_fin(tab[0]->liste_piste,creer_avion());
 
   sauvegarde_fichier_piste(tab);
 

@@ -5,7 +5,9 @@ int sauvegarde_fichier_avion(Liste_Avion liste, FILE* fichier){
     Categorie_avion categ;
     while(temp!=NULL){
         categ=(int)temp->cat_avion;
-        fprintf(fichier,"%s , id: %d categorie: %d etat:%d passagers:%d ;\n",temp->nom, temp->id, categ, temp->etat, temp->nb_passagers);
+        if(fprintf(fichier,"%s , id: %d categorie: %d etat:%d passagers:%d ;\n",temp->nom, temp->id, categ, temp->etat, temp->nb_passagers)<0){
+            return -1;
+        }
         temp=temp->suiv;
     }
     return 1;
@@ -49,12 +51,16 @@ int sauvegarde_fichier_piste(piste* tab_piste[3]){
             }
             else{
                 printf("erreur");
+                fclose(fichier);
                 return -1;
             }
         }
     }
-    fclose(fichier);
-    return 0;
+    else{
+        fclose(fichier);
+        return -1;
+    }
+    return 1;
 }
 
 void chargement_fichier_piste(piste* tab_piste[3]){
@@ -77,6 +83,58 @@ void chargement_fichier_piste(piste* tab_piste[3]){
                 //debug_afficher_liste_avion(tab_piste[i]->liste_piste);
             }
         }  
+    }
+    fclose(fichier);
+}
+
+int sauvegarde_fichier_ciel(ciel* ciel_avions){
+    FILE* fichier=fopen("./txt/ciel.txt", "w");
+    if (fichier!=NULL){
+        if (sauvegarde_fichier_avion(ciel_avions->liste_ciel, fichier)==-1){
+            printf("erreur");
+            return -1;
+        }
+        fclose(fichier);
+        return 1;
+    }
+    else{
+        fclose(fichier);
+        return -1;
+    }
+}
+
+void chargement_fichier_ciel(ciel* ciel_avions){
+    FILE* fichier=fopen("./txt/pistes.txt", "r");
+    if (fichier!=NULL){
+        ciel_avions->liste_ciel=creer_liste_avion();
+        ciel_avions->liste_ciel=chargement_fichier_avion(fichier);
+    }
+    fclose(fichier);
+}
+
+int sauvegarde_fichier_parking(parking* parking_avions){
+    FILE* fichier=fopen("./txt/ciel.txt", "w");
+    if (fichier!=NULL){
+        fprintf(fichier,"Limite : %d \n", parking_avions->limite);
+        if (sauvegarde_fichier_avion(parking_avions->liste_parking, fichier)==-1){
+            printf("erreur");
+            return -1;
+        }
+        fclose(fichier);
+        return 1;
+    }
+    else{
+        fclose(fichier);
+        return -1;
+    }
+}
+
+void chargement_fichier_parking(parking* parking_avions){
+    FILE* fichier=fopen("./txt/pistes.txt", "r");
+    if (fichier!=NULL){
+        fscanf(fichier, "Limite : %d \n", &parking_avions->limite);
+        parking_avions->liste_parking=creer_liste_avion();
+        parking_avions->liste_parking=chargement_fichier_avion(fichier);
     }
     fclose(fichier);
 }
