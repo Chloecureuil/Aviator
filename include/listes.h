@@ -4,16 +4,48 @@
 #include "avions.h"
 
 typedef struct Liste_Avion Liste_Avion;
-struct Liste_Avion {    
+struct Liste_Avion
+{
     int nb_elements;
-    avion* premier;
-    avion* dernier;
+    avion *premier;
+    avion *dernier;
 };
 
-Liste_Avion creer_liste_avion();
-Liste_Avion changement_liste (Liste_Avion liste_depart, Liste_Avion liste_arrivee, avion* a);
-Liste_Avion suprr_debut(Liste_Avion liste); // normalement comportement file
-Liste_Avion ajout_fin(Liste_Avion liste, avion* a);
+typedef enum
+{
+    GRAND,
+    MOYEN,
+    PETIT
+} Categorie_piste;
 
+typedef struct Piste
+{
+    int id;
+    float longueur;
+    Categorie_piste cat_piste;
+    int limite;
+    int est_occupee;
+    Liste_Avion liste_piste;
+} piste;
+
+typedef struct Parking
+{
+    int limite;
+    Liste_Avion liste_parking;
+} parking;
+
+typedef struct Ciel
+{
+    Liste_Avion liste_ciel;
+} ciel;
+
+Liste_Avion creer_liste_avion();
+// void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, piste *p1, piste *p2, piste *p3, ciel *c, parking *pk);
+void Clignotement(char *texte);
+void transfert_premier(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee);
+void avion_bonne_piste();
+Liste_Avion suprr_debut(Liste_Avion liste); // normalement comportement file
+Liste_Avion ajout_fin(Liste_Avion liste, avion *a);
+piste* aiguillage(Liste_Avion avion, piste*tab);
 
 #endif // LISTES_H

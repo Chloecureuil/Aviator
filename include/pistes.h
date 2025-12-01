@@ -1,30 +1,6 @@
 #include "avions.h"
 #include "listes.h"
 
-typedef enum {
-    GRAND,
-    MOYEN,
-    PETIT
-} Categorie_piste;
-
-typedef struct Piste {
-    int id;
-    float longueur;
-    Categorie_piste cat_piste;
-    int limite;
-    int est_occupee;
-    Liste_Avion liste_piste;
-} piste;
-
-typedef struct Parking {
-    int limite;
-    Liste_Avion liste_parking;
-} parking;
-
-typedef struct Ciel {
-    Liste_Avion liste_ciel;
-} ciel;
-
 void affiche_liste_parking(parking park);
 void affiche_liste_piste(piste pist);
 void affiche_liste_ciel(ciel c);
