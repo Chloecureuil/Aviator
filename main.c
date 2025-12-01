@@ -7,15 +7,12 @@
 #include "include/avions.h"
 
 int main(int argc, char **argv){  
-  parking* parking_av=creer_parking();
-  ciel* ciel_av=creer_ciel();
+  parking* parking_av = creer_parking();
+  ciel* ciel_av = creer_ciel();
   piste* tab[3];
   for(int i=0; i!=3; i++){
-    tab[i]=creer_piste(i);
+    tab[i] = creer_piste(i);
   }
-
-  compte_taille_piste(tab);
-  verif_limite_file(tab);
   
   chargement(tab,parking_av,ciel_av);
 
@@ -31,9 +28,6 @@ int main(int argc, char **argv){
   debug_afficher_liste_avion(tab[1]->liste_piste);
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
   debug_afficher_liste_avion(tab[2]->liste_piste);
-
-  ciel_av->liste_ciel=ajout_fin(ciel_av->liste_ciel,creer_avion());
-  parking_av->liste_parking=ajout_fin(parking_av->liste_parking,creer_avion());
 
   sauvergarde(tab,parking_av,ciel_av);
 
