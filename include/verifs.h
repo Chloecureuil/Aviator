@@ -5,9 +5,9 @@
 #include "../include/avions.h"
 #include "../include/pistes.h"
 
-
-int compte_taille_liste(avion* liste);
+int compte_taille(Liste_Avion liste);
 bool verif_limite_parking(parking* liste);
+
 bool verif_limite_file(piste* liste);
 
 #endif // VERIFS_H
