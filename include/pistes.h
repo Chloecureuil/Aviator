@@ -17,6 +17,7 @@ typedef struct Piste {
     int limite;
     int est_occupee;
     Liste_Avion liste_piste;
+    struct Piste* suiv;
 } piste;
 
 typedef struct Parking {

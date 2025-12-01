@@ -7,16 +7,15 @@
 #include "include/avions.h"
 
 int main(int argc, char **argv){  
-  // compte_taille_liste(liste);
-  // verif_limite_parking(liste);
-  // verif_limite_file(liste);
-
   parking* parking_av=creer_parking();
   ciel* ciel_av=creer_ciel();
   piste* tab[3];
   for(int i=0; i!=3; i++){
     tab[i]=creer_piste(i);
   }
+
+  compte_taille_piste(tab);
+  verif_limite_file(tab);
   
   chargement(tab,parking_av,ciel_av);
 
