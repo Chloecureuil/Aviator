@@ -1,0 +1,5 @@
+Limite : 20 
+parking-test , id: 1 categorie: 1 etat:0 passagers:87 ;
+parking-test2 , id: 2 categorie: 0 etat:0 passagers:76 ;
+tstyegdvh , id: 3 categorie: 0 etat:1 passagers:4 ;
+eyfdscgv , id: 1 categorie: 1 etat:1 passagers:4 ;
