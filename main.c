@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <unistd.h>
 #include "include/affichage.h"
 #include "include/fichiers.h"
 #include "include/listes.h"
@@ -30,6 +31,8 @@ int main(int argc, char **argv){
     debug_afficher_liste_avion(tab[1]->liste_piste);
     printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
     debug_afficher_liste_avion(tab[2]->liste_piste);
+    int temp_attente= rand()%5;
+    sleep(temp_attente);
   }
   
 
