@@ -7,9 +7,9 @@
 #include "include/avions.h"
 
 int main(int argc, char **argv){  
-  compte_taille_liste(liste);
-  verif_limite_parking(liste);
-  verif_limite_file(liste);
+  // compte_taille_liste(liste);
+  // verif_limite_parking(liste);
+  // verif_limite_file(liste);
 
   parking* parking_av=creer_parking();
   ciel* ciel_av=creer_ciel();
