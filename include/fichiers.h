@@ -20,12 +20,7 @@ int sauvegarde_fichier_ciel(ciel* ciel_avions);
 
 int sauvegarde_fichier_parking(parking* parking_avions);
 void chargement_fichier_parking(parking* parking_avions);
-//piste chargement_fichier_piste(piste piste_a_remplir, char nom_fichier);
 
-// int sauvegarde_fichier_ciel(avion* liste, char nom_fichier);
-// avion* chargement_fichier_ciel(avion* liste, char nom_fichier);
-
-// int sauvegarde_fichier_parking(avion* liste, char nom_fichier);
-// avion* chargement_fichier_parking(avion* liste, char nom_fichier);
-
+int sauvergarde(piste* tab[3], parking* parking_av, ciel* ciel_av);
+void chargement(piste* tab[3], parking* parking_av, ciel* ciel_av);
 #endif // FICHIERS_H
