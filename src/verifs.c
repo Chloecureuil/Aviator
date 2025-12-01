@@ -5,13 +5,14 @@
 #include "../include/verifs.h"
 #include "../include/avions.h"
 
-int compte_taille_piste(piste *liste){
-    int compteur = 0;
-    while(liste != NULL){
-        compteur++;
-        liste = liste->suiv;
+int compte_taille(Liste_Avion liste){
+    int cmpt=0;
+    avion* temp=liste.premier;
+    while(temp!=NULL){
+        cmpt++;
+        temp=temp->suiv;
     }
-    return compteur;
+    return cmpt;
 }
 
 // bool verif_limite_parking(parking *liste){
@@ -24,7 +25,7 @@ int compte_taille_piste(piste *liste){
 //         return false;
 //     }
 // }
-
+/*
 bool verif_limite_file(piste *liste){
     int limite = 0;
     limite = compte_taille_piste(liste);
@@ -34,4 +35,4 @@ bool verif_limite_file(piste *liste){
     else{
         return false;
     }
-}
+}*/
