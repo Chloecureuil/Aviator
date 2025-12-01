@@ -1,0 +1,3 @@
+Piste: id: 34 , longueur: 3000.000000 , limite: 10, categorie: 0, occuper:0 
+Piste: id: 5 , longueur: 1000.000000 , limite: 5, categorie: 2, occuper:0 
+Piste: id: 5 , longueur: 1000.000000 , limite: 5, categorie: 2, occuper:0 
