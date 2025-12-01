@@ -7,12 +7,9 @@
 
 int compte_taille_liste(avion *liste){
     int compteur = 0;
-    if(liste == NULL){
-        return 0;
-    }
-    while(liste->suiv != 0){
+    while(liste != NULL){
+        compteur++;
         liste = liste->suiv;
-        compteur ++;
     }
     return compteur;
 }
