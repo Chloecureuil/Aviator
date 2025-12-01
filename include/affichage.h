@@ -5,7 +5,7 @@
 
 void affichage_principale();
 void affiche_date_heure();
-void affichage_petite_piste(piste* piste1);
+void affichage_petite_piste(Liste_Avion liste_avions);
 void affichage_moyenne_piste(piste* piste2);
 void affichage_grande_piste(piste* piste3);
 void affiche_liste_parking(parking* park);

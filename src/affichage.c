@@ -7,25 +7,30 @@
 
 void affichage_principale(){
     parking* park = creer_parking();
-    printf("Parking ok\n");
     ciel* ciel = creer_ciel();
-    printf("Ciel ok\n");
     piste* piste1 = creer_piste(PETIT);
-    printf("Piste une ok\n");
     piste* piste2 = creer_piste(MOYEN);
-    printf("Piste deux ok\n");
     piste* piste3 = creer_piste(GRAND);
-    printf("Piste trois ok\n");
+
+    avion* avion1 = creer_avion();
+    avion* avion2 = creer_avion();
+    // avion* avion3 = creer_avion();
+
+    //TODO AJOUT AUTO DES AVIONS DANS LES LISTES APPROPRIEES ET LES PISTES
+
+    Liste_Avion liste_avions = creer_liste_avion();
+    liste_avions = ajout_fin(liste_avions, avion1);
+    liste_avions = ajout_fin(liste_avions, avion2);
+    // liste_avions = ajout_fin(liste_avions, avion3);
+
     printf("======================================================\n");
     printf("\x1b[36mAEROPORT INTERNATIONAL DE TOULON - MONITORING\x1b[0m\n");
     printf("======================================================\n");
     affiche_date_heure();
     printf("------------------------------------------------------\n");
-    affichage_petite_piste(piste1);
-    printf("Affichage piste une ok\n");
+    affichage_petite_piste(liste_avions);
     printf("------------------------------------------------------\n");
     affichage_moyenne_piste(piste2);
-    printf("Affichage piste deux ok\n");
     printf("------------------------------------------------------\n");
     affichage_grande_piste(piste3);
     printf("------------------------------------------------------\n");
@@ -49,28 +54,30 @@ void affiche_date_heure(){
     infoTemps = localtime(&maintenant);
 
     // Formater la date
-    strftime(buffer, sizeof(buffer), "Date: %d/%m/%Y Heure: %H:%M", infoTemps);
+    strftime(buffer, sizeof(buffer), "Daté: %d/%m/%Y Heure: %H:%M", infoTemps);
 
     printf("%s\n", buffer);
 }
 
-void affichage_petite_piste(piste* piste1){
+void affichage_petite_piste(Liste_Avion liste_avions){ //en attendant de faire les pistes
     printf("\x1b[4m Petite piste \x1b[0m\n\n");
     printf("FILE DECOLLAGE :\n");
     int compteur = 0;
     for(int j=0; j<4; j++){
         for(int k=0; k<4; k++){
             compteur ++;
-            if(compteur < 10){
+            if(compteur < 11){
                 printf("\x1b[1m|\x1b[0m");
-                printf("TEST Affichage");
                 // Condition pour changer la couleur de l'avion en fonction de son état=
-                printf(" 0%d : %s ", compteur, piste1->liste_piste.premier->nom);
+                // printf(" 0%d : %s ", compteur, piste1->liste_piste.premier->nom);
+                printf(" 0%d : %s ", compteur, liste_avions.premier->nom);
+                liste_avions.premier = liste_avions.premier->suiv;
             }
             else{
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" %d : %s ", compteur, piste1->liste_piste.premier->nom);
+                // printf(" 0%d : %s ", compteur, piste1->liste_piste.premier->nom);
+                printf(" %d : %s ", compteur, liste_avions.premier->nom);
             }
         }
         printf("\x1b[1m|\x1b[0m");
@@ -197,6 +204,7 @@ void affichage_liste_avions(){
                 compteur ++;
                 if(compteur < 10){
                     printf("\x1b[1m|\x1b[0m");
+                    printf("Pk là c'est bon");
                     // Condition pour changer la couleur de l'avion en fonction de son état
                     printf(" 0%d : Avion ", compteur);
                 }

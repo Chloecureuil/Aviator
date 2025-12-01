@@ -4,6 +4,10 @@
 #include "../include/avions.h"
 #include <assert.h>
 
+#include <locale.h>
+#include <windows.h>
+
+
 avion* creer_avion()
 {
     avion *av = malloc(sizeof(avion));
@@ -22,7 +26,7 @@ avion* creer_avion()
     scanf("%d", &av->nb_passagers);
     do
     {
-        printf("Categorie de l'avion ? (1) Ligne (2) Affaire (3) Leger : ");
+        printf("Catégorie de l'avion ? (1) Ligne (2) Affaire (3) Léger : ");
         scanf("%d", &cat);
         switch (cat)
         {
@@ -40,10 +44,11 @@ avion* creer_avion()
     } while (cat != 1 && cat != 2 && cat != 3);
     av->etat = SOL;
     printf("----------------------------\n");
-    printf("Vous avez ajoute un avion !\n");
+    printf("Vous avez ajouté un avion !\n");
+    printf("Son nom est : \x1b[36m%s\x1b[0m\n", av->nom);
     printf("Son ID est : \x1b[36m%d\x1b[0m\n", av->id);
-    printf("Sa categorie est : \x1b[36m%s\x1b[0m\n", categorie_to_string(av->cat_avion));
-    printf("Son etat est : \x1b[36m%s\x1b[0m\n", etat_to_string(av->etat));
+    printf("Sa catégorie est : \x1b[36m%s\x1b[0m\n", categorie_to_string(av->cat_avion));
+    printf("Son état est : \x1b[36m%s\x1b[0m\n", etat_to_string(av->etat));
     printf("Il y a \x1b[36m%d\x1b[0m passagers.\n", av->nb_passagers);
     printf("----------------------------\n");
     return av;
