@@ -124,12 +124,14 @@ void affichage_grande_piste(Liste_Avion liste_avions){
             if(compteur < 10){
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" 0%d : %s ", compteur, liste_avions.premier->nom);
+                // printf(" 0%d : %s ", compteur, liste_avions.premier->nom);
+                printf(" 0%d", compteur);
             }
             else{
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" %d : %s ", compteur, liste_avions.premier->nom);
+                // printf(" %d : %s ", compteur, liste_avions.premier->nom);
+            printf(" %d", compteur);
             }
             liste_avions.premier = liste_avions.premier->suiv;
         }
