@@ -29,7 +29,7 @@ Liste_Avion chargement_fichier_avion(FILE* fichier){ //problème ici
             nv_avion->cat_avion=(Categorie_avion)categorie;
             nv_avion->etat=(Etat)etat;
             nv_liste=ajout_fin(nv_liste,nv_avion);
-            printf("%s: id: %d categorie: %d etat:%d passagers:%d ;\n",nv_avion->nom, nv_avion->id, nv_avion->cat_avion, nv_avion->etat, nv_avion->nb_passagers);
+            //printf("%s: id: %d categorie: %d etat:%d passagers:%d ;\n",nv_avion->nom, nv_avion->id, nv_avion->cat_avion, nv_avion->etat, nv_avion->nb_passagers);
         }
         else{
             return nv_liste;
@@ -79,7 +79,6 @@ void chargement_fichier_piste(piste* tab_piste[3]){
                 tab_piste[i]->liste_piste=creer_liste_avion();
                 tab_piste[i]->liste_piste=chargement_fichier_avion(fichier);
                 i++;
-                printf("\n");
                 //debug_afficher_liste_avion(tab_piste[i]->liste_piste);
             }
         }  
@@ -104,7 +103,7 @@ int sauvegarde_fichier_ciel(ciel* ciel_avions){
 }
 
 void chargement_fichier_ciel(ciel* ciel_avions){
-    FILE* fichier=fopen("./txt/pistes.txt", "r");
+    FILE* fichier=fopen("./txt/ciel.txt", "r");
     if (fichier!=NULL){
         ciel_avions->liste_ciel=creer_liste_avion();
         ciel_avions->liste_ciel=chargement_fichier_avion(fichier);
@@ -113,7 +112,7 @@ void chargement_fichier_ciel(ciel* ciel_avions){
 }
 
 int sauvegarde_fichier_parking(parking* parking_avions){
-    FILE* fichier=fopen("./txt/ciel.txt", "w");
+    FILE* fichier=fopen("./txt/parking.txt", "w");
     if (fichier!=NULL){
         fprintf(fichier,"Limite : %d \n", parking_avions->limite);
         if (sauvegarde_fichier_avion(parking_avions->liste_parking, fichier)==-1){
@@ -130,7 +129,7 @@ int sauvegarde_fichier_parking(parking* parking_avions){
 }
 
 void chargement_fichier_parking(parking* parking_avions){
-    FILE* fichier=fopen("./txt/pistes.txt", "r");
+    FILE* fichier=fopen("./txt/parking.txt", "r");
     if (fichier!=NULL){
         fscanf(fichier, "Limite : %d \n", &parking_avions->limite);
         parking_avions->liste_parking=creer_liste_avion();

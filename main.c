@@ -11,12 +11,23 @@ int main(int argc, char **argv){
   piste* piste_2=creer_piste(GRAND);
   piste* piste_3=creer_piste(GRAND);
 
+  parking* parking_av=creer_parking();
+  ciel* ciel_av=creer_ciel();
+
   piste* tab[3];
   tab[0]=piste_1;
   tab[1]=piste_2;
   tab[2]=piste_3;
   
   chargement_fichier_piste(tab);
+  chargement_fichier_parking(parking_av);
+  chargement_fichier_ciel(ciel_av);
+
+  printf("\nCiel:\n");
+  debug_afficher_liste_avion(ciel_av->liste_ciel);
+  printf("\nParking:\n");
+  debug_afficher_liste_avion(parking_av->liste_parking);
+  printf("\n");
   
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
   debug_afficher_liste_avion(tab[0]->liste_piste);
@@ -27,10 +38,12 @@ int main(int argc, char **argv){
 
   tab[2]->cat_piste=PETIT;
 
-  //tab[1]->liste_piste=ajout_fin(tab[1]->liste_piste,creer_avion());
-  //tab[0]->liste_piste=ajout_fin(tab[0]->liste_piste,creer_avion());
+  ciel_av->liste_ciel=ajout_fin(ciel_av->liste_ciel,creer_avion());
+  parking_av->liste_parking=ajout_fin(parking_av->liste_parking,creer_avion());
 
   sauvegarde_fichier_piste(tab);
+  sauvegarde_fichier_ciel(ciel_av);
+  sauvegarde_fichier_parking(parking_av);
 
 
   //avion avion_1 =creer_avion();
