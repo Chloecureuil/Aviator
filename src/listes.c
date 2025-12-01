@@ -10,8 +10,15 @@ Liste_Avion creer_liste_avion()
     return (Liste_Avion){0};
 }
 
-Liste_Avion ajout_fin(Liste_Avion liste, avion *a)
-{
+void debug_afficher_liste_avion(Liste_Avion liste){
+    avion* temp=liste.premier;
+    while(temp!=NULL){
+        printf("Nom:%s id:%d categorie:%d etat:%d passager:%d\n", temp->nom, temp->id, temp->cat_avion, temp->etat, temp->nb_passagers);
+        temp=temp->suiv;
+    }
+}
+
+Liste_Avion ajout_fin(Liste_Avion liste, avion* a){
     assert(a != NULL);
     if (liste.dernier != NULL)
     {
@@ -95,7 +102,7 @@ void transfert_premier(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee)
     *liste_arrivee = ajout_fin(*liste_arrivee, a);
 }
 
-void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, piste *p1, piste *p2, piste *p3, ciel *c, parking *pk)
-{
+// void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, piste *p1, piste *p2, piste *p3, ciel *c, parking *pk)
+// {
     
-}
+// }

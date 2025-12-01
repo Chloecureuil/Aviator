@@ -39,6 +39,7 @@ typedef struct Ciel
     Liste_Avion liste_ciel;
 } ciel;
 
+void debug_afficher_liste_avion(Liste_Avion liste);
 Liste_Avion creer_liste_avion();
 // void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, piste *p1, piste *p2, piste *p3, ciel *c, parking *pk);
 void Clignotement(char *texte);
@@ -47,5 +48,6 @@ void avion_bonne_piste();
 Liste_Avion suprr_debut(Liste_Avion liste); // normalement comportement file
 Liste_Avion ajout_fin(Liste_Avion liste, avion *a);
 piste* aiguillage(Liste_Avion avion, piste*tab);
+
 
 #endif // LISTES_H
