@@ -45,3 +45,25 @@ Liste_Avion suprr_debut(Liste_Avion liste){
     liste.nb_elements--;
     return liste;
 }
+
+piste* aiguillage(Liste_Avion avion, piste* tab[3]){
+    printf("test");
+    if(avion.premier==AFFAIRE){
+        int plus_petit=0;
+        for(int i=0; i!=3;i++){
+            if(tab)
+        }
+    }
+    /*for(int i=0; i!=3;){
+        if(tab[i]->cat_piste==GRAND  && (avion.premier->cat_avion == AFFAIRE || avion.premier->cat_avion==LIGNE )){
+            printf("%d",i);
+            return NULL;
+        }
+        if((tab[i]->cat_piste==MOYEN ||  tab[i]->cat_piste==PETIT)  && (avion.premier->cat_avion == AFFAIRE || avion.premier->cat_avion==LEGER )){
+            printf("%d",i);
+            return NULL;
+        }
+
+    }*/
+    return NULL;
+}

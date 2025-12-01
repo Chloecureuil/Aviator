@@ -40,7 +40,6 @@ Liste_Avion chargement_fichier_avion(FILE* fichier){ //problème ici
 
 int sauvegarde_fichier_piste(piste* tab_piste[3]){
     FILE* fichier=fopen("./txt/pistes.txt", "w");
-    printf("sauv piste");
     if (fichier!=NULL){
         for(int i=0; i!=3; i++){
             int categ=(int)tab_piste[i]->cat_piste;

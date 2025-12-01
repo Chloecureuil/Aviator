@@ -2,8 +2,8 @@
 #define VERIFS_H
 
 #include <stdbool.h>
-#include "../header/avions.h"
-#include "../header/pistes.h"
+#include "../include/avions.h"
+#include "../include/pistes.h"
 
 
 int compte_taille_liste(avion* liste);
