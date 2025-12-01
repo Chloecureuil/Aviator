@@ -1,7 +1,7 @@
 #ifndef AFFICHAGE_H
 #define AFFICHAGE_H
 
-void affichage_principale();
+void affichage_principal();
 void affiche_date_heure();
 void affichage_petite_piste();
 void affichage_moyenne_piste();
