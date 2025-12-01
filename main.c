@@ -4,7 +4,11 @@
 #include "include/affichage.h"
 int main(){
 
-  affichage();
+  // affichage();
+  
+  compte_taille_liste(liste);
+  verif_limite_parking(liste);
+  verif_limite_file(liste);
 
     return 0;
 }

@@ -4,8 +4,8 @@
 #include "avions.h"
 #include "pistes.h"
 
-int compte_taille_liste(piste liste);
-bool verif_limite_parking(parking liste);
-bool verif_limite_file(piste liste);
+int compte_taille_liste(avion* liste);
+bool verif_limite_parking(parking* liste);
+bool verif_limite_file(piste* liste);
 
 #endif // VERIFS_H

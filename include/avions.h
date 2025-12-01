@@ -17,10 +17,8 @@ typedef struct Avion {
     Categorie_avion cat_avion;
     Etat etat;
     int nb_passagers;
-    avion* suiv;
+    struct Avion* suiv;
 
 } avion;
-
-avion creer_avion();
 
 #endif // AVIONS_H

@@ -19,7 +19,7 @@ int compte_taille_liste(avion *liste){
 
 bool verif_limite_parking(parking *liste){
     int limite = 0;
-    limite = compte_taille_liste(liste);
+    limite = compte_taille_liste(&liste);
     if(limite <= liste->limite){
         return true;
     }
