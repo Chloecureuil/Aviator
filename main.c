@@ -10,10 +10,6 @@
 
 void pack_creation_aeroport(){
   
-  avion* a = creer_avion();
-
-  Liste_Avion liste = creer_liste_avion();
-  
   parking* parking_av = creer_parking();
   ciel* ciel_av = creer_ciel();
   piste* tab[3];
@@ -24,7 +20,7 @@ void pack_creation_aeroport(){
   }
   
   chargement(tab, parking_av, ciel_av);
-  printf("%d", compte_taille_piste(tab[0]));
+  printf("%d", compte_taille(tab[0]->liste_piste));
 
   printf("\nCiel:\n");
   debug_afficher_liste_avion(ciel_av->liste_ciel);
@@ -39,8 +35,8 @@ void pack_creation_aeroport(){
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
   debug_afficher_liste_avion(tab[2]->liste_piste);
 
-  ciel_av->liste_ciel=ajout_fin(ciel_av->liste_ciel,creer_avion());
-  parking_av->liste_parking=ajout_fin(parking_av->liste_parking,creer_avion());
+  //ciel_av->liste_ciel=ajout_fin(ciel_av->liste_ciel,creer_avion());
+  //parking_av->liste_parking=ajout_fin(parking_av->liste_parking,creer_avion());
 
   sauvergarde(tab,parking_av,ciel_av);
 
