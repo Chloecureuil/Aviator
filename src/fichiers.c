@@ -137,3 +137,17 @@ void chargement_fichier_parking(parking* parking_avions){
     }
     fclose(fichier);
 }
+
+int sauvergarde(piste* tab[3], parking* parking_av, ciel* ciel_av){
+    if(sauvegarde_fichier_parking(parking_av)==-1 || sauvegarde_fichier_ciel(ciel_av)==-1 || sauvegarde_fichier_piste(tab)==-1){
+        printf("erreur");
+        return -1;
+    }
+    return 1;
+}
+
+void chargement(piste* tab[3], parking* parking_av, ciel* ciel_av){
+    chargement_fichier_ciel(ciel_av);
+    chargement_fichier_parking(parking_av);
+    chargement_fichier_piste(tab);
+}
