@@ -12,7 +12,7 @@ int main(int argc, char **argv){
   ciel* ciel_av=creer_ciel();
   piste* tab[3];
   for(int i=0; i!=3; i++){
-    tab[i]=creer_piste(GRAND);
+    tab[i]=creer_piste(i);
   }
   
   chargement(tab,parking_av,ciel_av);
