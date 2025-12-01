@@ -28,11 +28,11 @@ void affichage_principale(){
     printf("======================================================\n");
     affiche_date_heure();
     printf("------------------------------------------------------\n");
-    affichage_petite_piste(liste_avions);
+    // affichage_petite_piste(liste_avions);
     printf("------------------------------------------------------\n");
-    affichage_moyenne_piste(piste2);
+    // affichage_moyenne_piste(liste_avions);
     printf("------------------------------------------------------\n");
-    affichage_grande_piste(piste3);
+    affichage_grande_piste(liste_avions);
     printf("------------------------------------------------------\n");
     affiche_liste_parking(park);
     printf("------------------------------------------------------\n");
@@ -67,7 +67,8 @@ void affichage_petite_piste(Liste_Avion liste_avions){ //en attendant de faire l
         for(int k=0; k<4; k++){
             compteur ++;
             if(compteur < 11){
-                printf("\x1b[1m|\x1b[0m");
+                printf("|");
+                // printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état=
                 // printf(" 0%d : %s ", compteur, piste1->liste_piste.premier->nom);
                 printf(" 0%d : %s ", compteur, liste_avions.premier->nom);
@@ -87,7 +88,7 @@ void affichage_petite_piste(Liste_Avion liste_avions){ //en attendant de faire l
     printf("Etat de la piste : LIBRE\n"); //Etat occupé ou libre de la piste
 }
 
-void affichage_moyenne_piste(piste* piste2){
+void affichage_moyenne_piste(Liste_Avion liste_avions){
     printf("\x1b[4m Moyenne piste \x1b[0m\n\n");
     printf("FILE DECOLLAGE :\n");
     int compteur = 0;
@@ -97,13 +98,14 @@ void affichage_moyenne_piste(piste* piste2){
             if(compteur < 10){
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" 0%d : %s ", compteur, piste2->liste_piste.premier->nom);
+                printf(" 0%d : %s ", compteur, liste_avions.premier->nom);
             }
             else{
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" %d : %s ", compteur, piste2->liste_piste.premier->nom);
+                printf(" %d : %s ", compteur, liste_avions.premier->nom);
             }
+            liste_avions.premier = liste_avions.premier->suiv;
         }
         printf("\x1b[1m|\x1b[0m");
         printf("\n");
@@ -112,7 +114,7 @@ void affichage_moyenne_piste(piste* piste2){
     printf("Etat de la piste : LIBRE\n"); //Etat occupé ou libre de la piste
 }
 
-void affichage_grande_piste(piste* piste3){
+void affichage_grande_piste(Liste_Avion liste_avions){
     printf("\x1b[4m Grande piste \x1b[0m\n\n");
     printf("FILE DECOLLAGE :\n");
     int compteur = 0;
@@ -122,13 +124,14 @@ void affichage_grande_piste(piste* piste3){
             if(compteur < 10){
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" 0%d : %s ", compteur, piste3->liste_piste.premier->nom);
+                printf(" 0%d : %s ", compteur, liste_avions.premier->nom);
             }
             else{
                 printf("\x1b[1m|\x1b[0m");
                 // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" %d : %s ", compteur, piste3->liste_piste.premier->nom);
+                printf(" %d : %s ", compteur, liste_avions.premier->nom);
             }
+            liste_avions.premier = liste_avions.premier->suiv;
         }
         printf("\x1b[1m|\x1b[0m");
         printf("\n");

@@ -4,8 +4,8 @@
 #include "../include/avions.h"
 #include <assert.h>
 
-#include <locale.h>
-#include <windows.h>
+// #include <locale.h>
+// #include <windows.h>
 
 
 avion* creer_avion()
