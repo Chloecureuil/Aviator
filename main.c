@@ -9,7 +9,6 @@
 #include "include/verifs.h"
 
 void pack_creation_aeroport(){
-  
   parking* parking_av = creer_parking();
   ciel* ciel_av = creer_ciel();
   piste* tab[3];
@@ -18,6 +17,9 @@ void pack_creation_aeroport(){
   for(int i=0; i!=3; i++){
     tab[i]=creer_piste(i);
   }
+
+  compte_taille_piste(tab);
+  verif_limite_file(tab);
   
   chargement(tab, parking_av, ciel_av);
   printf("%d", compte_taille(tab[0]->liste_piste));
