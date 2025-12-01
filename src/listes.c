@@ -52,7 +52,7 @@ piste* aiguillage(Liste_Avion avion, piste* tab[3]){
         int plus_petit=;
         int indice_bonne_piste=0;
         for(int i=0; i!=3;i++){
-            if(){//si plus_petit plus grand que le nbr d'avion ds la piste actuel, plus petit prend le nbr d'avion de la piste
+            if(compte_taille(tab[i]>)){//si plus_petit plus grand que le nbr d'avion ds la piste actuel, plus petit prend le nbr d'avion de la piste
                 plus_petit=;
                 indice_bonne_piste=i;
             }
