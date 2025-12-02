@@ -36,3 +36,15 @@ bool verif_limite_file(piste *liste){
         return false;
     }
 }*/
+
+piste* piste_plus_occupée(piste* tab[3]){
+    int plus_petit=compte_taille(tab[0]);
+    int indice=0;
+    for(int i=0; i!=3; i++){
+        if(plus_petit>compte_taille(tab[i])){
+            plus_petit=compte_taille(tab[i]);
+            indice=i;
+        }
+    }
+    return tab[indice];
+}
