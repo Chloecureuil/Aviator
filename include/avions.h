@@ -2,10 +2,10 @@
 #define AVIONS_H
 
 typedef enum {
-    LIGNE,
-    AFFAIRE,
-    LEGER
-} Categorie_avion;
+    LIGNE, // que grande piste
+    AFFAIRE, // toutes les pistes
+    LEGER // petite et moyenne piste
+} Categorie_avion; 
 
 typedef enum {
     VOL,

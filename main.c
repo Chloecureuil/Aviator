@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include "include/affichage.h"
 #include "include/fichiers.h"
 #include "include/listes.h"
@@ -24,21 +25,30 @@ void pack_creation_aeroport(){
   }
   
   chargement(tab, parking_av, ciel_av);
+  //sauvergarde(tab,parking_av,ciel_av);
 
-  // printf("\nAvion dans le ciel:\n");
-  // debug_afficher_liste_avion(ciel_av->liste_ciel);
-  // printf("\nAvion dans le parking:\n");
-  // debug_afficher_liste_avion(parking_av->liste_parking);
-  // printf("\n");
 
-  // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
-  // debug_afficher_liste_avion(tab[0]->liste_piste);
-  // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
-  // debug_afficher_liste_avion(tab[1]->liste_piste);
-  // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
-  // debug_afficher_liste_avion(tab[2]->liste_piste);
+  //debug
+  printf("\nCiel:\n");
+  debug_afficher_liste_avion(ciel_av->liste_ciel);
+  printf("\nParking:\n");
+  debug_afficher_liste_avion(parking_av->liste_parking);
+  printf("\n");
 
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
+  debug_afficher_liste_avion(tab[0]->liste_piste);
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
+  debug_afficher_liste_avion(tab[1]->liste_piste);
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
+  debug_afficher_liste_avion(tab[2]->liste_piste);
+  printf("a\n");
+  //ciel_av->liste_ciel=ajout_fin(ciel_av->liste_ciel,creer_avion());
+  //parking_av->liste_parking=ajout_fin(parking_av->liste_parking,creer_avion());
+  debug_afficher_liste_avion(aiguillage(ciel_av->liste_ciel,tab)->liste_piste);
   sauvergarde(tab,parking_av,ciel_av);
+
+  // liste = suprr_debut(liste);
+  // printf("Nombre d'avions après suppression: %d\n", liste.nb_elements);
 }
 
 
@@ -73,7 +83,7 @@ int main() {
 
   enableRawMode();
   // printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
-  while (1) {
+  /*while (1) {
       //CODE AUTOMATISÉ
       affichage_principal();
       sleep(2);
@@ -88,7 +98,7 @@ int main() {
               break;
           }
       }
-  }
+  }*/
   disableRawMode();
   
   return 0;

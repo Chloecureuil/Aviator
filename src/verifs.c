@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
-#include "../include/verifs.h"
 #include "../include/avions.h"
+#include "../include/verifs.h"
 
 int compte_taille(Liste_Avion liste){
     int cmpt=0;
