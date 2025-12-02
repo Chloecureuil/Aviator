@@ -14,16 +14,7 @@
 
 void pack_creation_aeroport(){
 
-  parking* parking_av = creer_parking();
-  ciel* ciel_av = creer_ciel();
-  piste* tab[3];
-
   
-  for(int i=0; i!=3; i++){
-    tab[i] = creer_piste(i);
-  }
-  
-  chargement(tab, parking_av, ciel_av);
 
   // printf("\nAvion dans le ciel:\n");
   // debug_afficher_liste_avion(ciel_av->liste_ciel);
@@ -38,7 +29,6 @@ void pack_creation_aeroport(){
   // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
   // debug_afficher_liste_avion(tab[2]->liste_piste);
 
-  sauvergarde(tab,parking_av,ciel_av);
 }
 
 
@@ -69,10 +59,16 @@ int kbhit() {
 int main() {
 
   //CODE NON AUTOMATISÉ
-  pack_creation_aeroport();
+  parking* parking_av = creer_parking();
+  ciel* ciel_av = creer_ciel();
+  piste* tab[3];
 
+  for(int i=0; i!=3; i++){
+    tab[i] = creer_piste(i);
+  }
+  chargement(tab, parking_av, ciel_av);
+  
   enableRawMode();
-  // printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
   while (1) {
       //CODE AUTOMATISÉ
       affichage_principal();
@@ -86,6 +82,11 @@ int main() {
           if (c == 'q') {
               printf("\nArrêt demandé.\n");
               break;
+          }
+        if ( c == 's' )
+          {
+            printf("Sauvegarde en cours...\n");
+            sauvergarde(tab,parking_av,ciel_av);
           }
       }
   }
