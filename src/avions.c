@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <string.h>
 #include "../include/avions.h"
-#include "../include/fichiers.h"
 #include <assert.h>
 
 avion* creer_avion()
@@ -12,10 +11,7 @@ avion* creer_avion()
     char nom_avion[50];
     av->prec = NULL;
     av->suiv = NULL;
-    int dernier_id = 0;
-    chargement_fichier_id(&dernier_id);
-    av->id = dernier_id + 1; // Logiquement ça devrait commencer à 1
-    sauvegarde_fichier_id(&av->id);
+    av->id = rand() % 10000; 
     av->nb_passagers = (rand() % 300) + 1; 
     int cat= rand() % 3;
     int nom = rand() % 7;
