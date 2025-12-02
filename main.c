@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <time.h>
 #include "include/affichage.h"
 #include "include/fichiers.h"
 #include "include/listes.h"
@@ -50,7 +51,8 @@ int kbhit() {
 }
 
 int main() {
-
+  srand(time(NULL));
+  
   //CODE NON AUTOMATISÉ
   parking* parking_av = creer_parking();
   ciel* ciel_av = creer_ciel();
@@ -60,7 +62,10 @@ int main() {
     tab[i] = creer_piste(i);
   }
   chargement(tab, parking_av, ciel_av);
+
+  parking_av->liste_parking = ajout_fin(parking_av->liste_parking, creer_avion());
   
+  /*
   enableRawMode();
   while (1) {
   printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
@@ -84,6 +89,7 @@ int main() {
       }
   }
   disableRawMode();
+  */
   
   return 0;
 }
