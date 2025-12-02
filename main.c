@@ -28,7 +28,7 @@
 // AUTOMATISATION
 struct termios original_tty;
 
-void enableRawMode() {
+void enableRawMode() { // En gros permet de détecter les inputs d'un clavier sans presser entrée
     struct termios raw;
     tcgetattr(STDIN_FILENO, &original_tty);
     raw = original_tty;
