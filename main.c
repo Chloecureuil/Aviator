@@ -82,7 +82,7 @@ int main() {
             sauvergarde(tab,parking_av,ciel_av);
           }
       }
-  }*/
+  }
   disableRawMode();
   
   return 0;
