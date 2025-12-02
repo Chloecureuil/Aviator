@@ -52,7 +52,7 @@ int kbhit() {
 
 int main() {
   srand(time(NULL));
-  
+
   //CODE NON AUTOMATISÉ
   parking* parking_av = creer_parking();
   ciel* ciel_av = creer_ciel();
@@ -64,8 +64,9 @@ int main() {
   chargement(tab, parking_av, ciel_av);
 
   parking_av->liste_parking = ajout_fin(parking_av->liste_parking, creer_avion());
-  
+  sauvegarde(tab, parking_av, ciel_av);
   /*
+
   enableRawMode();
   while (1) {
   printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");

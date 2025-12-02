@@ -15,7 +15,7 @@ avion* creer_avion()
     av->nb_passagers = (rand() % 300) + 1; 
     int cat= rand() % 3;
     int nom = rand() % 7;
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < 7; i++) {  // Pareil qu'un switch mais en moins long
         if (nom == i) {
             strcpy(nom_avion, nom_avion_to_string(i));
             break;
