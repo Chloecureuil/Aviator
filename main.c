@@ -14,6 +14,9 @@ int main(int argc, char **argv){
     tab[i]=creer_piste(i);
   }
 
+  changement_liste(parking_av->liste_parking , tab[1]->liste_piste , tab, ciel_av, parking_av);
+
+
   //compte_taille_piste(tab);
   // verif_limite_file(tab);
   
@@ -35,7 +38,7 @@ int main(int argc, char **argv){
   // ciel_av->liste_ciel=ajout_fin(ciel_av->liste_ciel,creer_avion());
   // parking_av->liste_parking=ajout_fin(parking_av->liste_parking,creer_avion());
 
-  // sauvergarde(tab,parking_av,ciel_av);
+  sauvergarde(tab,parking_av,ciel_av);
 
   //avion avion_1 =creer_avion();
   //system("cls");  // Efface la console Windows

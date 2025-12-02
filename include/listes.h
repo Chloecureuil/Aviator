@@ -41,7 +41,7 @@ typedef struct Ciel
 
 void debug_afficher_liste_avion(Liste_Avion liste);
 Liste_Avion creer_liste_avion();
-// void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, piste *p1, piste *p2, piste *p3, ciel *c, parking *pk);
+void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, piste *tab, ciel *c, parking *pk);
 void Clignotement(char *texte);
 void transfert_premier(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee);
 void avion_bonne_piste();

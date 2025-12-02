@@ -86,7 +86,6 @@ void transfert_premier(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee)
 
     // Retrait du avion 1
     *liste_depart = suprr_debut(*liste_depart);
-    liste_depart->nb_elements--;
 
     // Avion à 0
     a->suiv = NULL;
