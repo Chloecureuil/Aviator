@@ -43,7 +43,6 @@ ciel* creer_ciel(){
     return nouv_ciel;
 }
 
-
 void affiche_liste_parking(parking park){
     avion* temp = park.liste_parking.premier;
     printf("Avions dans le parking (limite %d):\n", park.limite);

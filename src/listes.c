@@ -10,15 +10,8 @@ Liste_Avion creer_liste_avion()
     return (Liste_Avion){0};
 }
 
-void debug_afficher_liste_avion(Liste_Avion liste){
-    avion* temp=liste.premier;
-    while(temp!=NULL){
-        printf("Nom:%s id:%d categorie:%d etat:%d passager:%d\n", temp->nom, temp->id, temp->cat_avion, temp->etat, temp->nb_passagers);
-        temp=temp->suiv;
-    }
-}
-
-Liste_Avion ajout_fin(Liste_Avion liste, avion* a){
+Liste_Avion ajout_fin(Liste_Avion liste, avion *a)
+{
     assert(a != NULL);
     if (liste.dernier != NULL)
     {
@@ -102,7 +95,50 @@ void transfert_premier(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee)
     *liste_arrivee = ajout_fin(*liste_arrivee, a);
 }
 
-// void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, piste *p1, piste *p2, piste *p3, ciel *c, parking *pk)
-// {
-    
-// }
+void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, piste *tab, ciel *c, parking *pk)
+{
+    // test pour toute les pistes
+    for (int i = 0; i < 3; i++)
+    {
+        // Parking -> Piste correspondantes
+        if (liste_depart == &pk->liste_parking &&
+            liste_arrivee == &tab[i].liste_piste)
+        {
+            transfert_premier(liste_depart, liste_arrivee);
+            if (liste_arrivee->nb_elements == tab[i].limite)
+            {
+                while (tab[i].est_occupee)
+                {
+                    const int attente_us = 500000; // 0.5 seconde
+                    Clignotement("Attente");
+                    usleep(attente_us);
+                }
+                tab[i].est_occupee = 1;
+                Clignotement("Parking -> Piste");
+                changement_liste(liste_arrivee, &c->liste_ciel, tab, c, pk);
+                tab[i].est_occupee = 0;
+            }
+        }
+
+        // Piste -> Ciel
+        else if (liste_depart == &tab[i].liste_piste &&
+                 liste_arrivee == &c->liste_ciel)
+        {
+            tab[i].est_occupee = 1;
+            Clignotement("Décolage");
+            transfert_premier(liste_depart, liste_arrivee);
+            tab[i].est_occupee = 0;
+        }
+
+        // Ciel ->(Piste)->Parking
+        else if (liste_depart == &c->liste_ciel &&
+                 liste_arrivee == &tab[i].liste_piste)
+        {
+            tab[i].est_occupee = 1;
+            Clignotement("Atterissage");
+            transfert_premier(liste_depart, &pk->liste_parking);
+            tab[i].est_occupee = 0;
+        }
+    }
+    return;
+}
