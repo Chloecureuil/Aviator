@@ -47,8 +47,11 @@ Liste_Avion suprr_debut(Liste_Avion liste){
     return liste;
 }
 
-piste* aiguillage(Liste_Avion avion, piste* tab[3]){
+piste* aiguillage(Liste_Avion avion, piste* tab[3]){ // part du principe qu'il y a au mmoins 1 piste.
     printf("test");
+    if (avion.premier == NULL) {
+        return NULL;
+    }
     if(avion.premier->cat_avion==AFFAIRE){
         int plus_petit=compte_taille(tab[0]->liste_piste);
         int indice_bonne_piste=0;
@@ -61,12 +64,14 @@ piste* aiguillage(Liste_Avion avion, piste* tab[3]){
         return tab[indice_bonne_piste];
     }
     else if(avion.premier->cat_avion==LEGER){
-        int indice_moins_occup;
+        int indice_moins_occup=0;
         int plus_petit=0;
+        bool trouv=false;
         for(int i=0; i!=3; i++){
             if(tab[i]->cat_piste== MOYEN || tab[i]->cat_piste==PETIT){
                 plus_petit=compte_taille(tab[i]->liste_piste);
                 indice_moins_occup=i;
+                trouv=true;
             }
         }
         for(int i=0; i!=3;i++){
@@ -75,18 +80,22 @@ piste* aiguillage(Liste_Avion avion, piste* tab[3]){
                 indice_moins_occup=i;
             }
         }
+        if(trouv==false){
+            printf("erreur renvoie null leger");
+            return NULL;
+        }
         return tab[indice_moins_occup];
     }else{ // avion de ligne donc
-        bool trouve=false;
         int indice=0;
+        bool trouv=false;
         for (int i=0; i!=3; i++){
             if(tab[i]->cat_piste==GRAND){
-                trouve == true;
+                trouv=true;
                 return tab[i];
             }
         }
-        if (trouve==false){
-            printf("erreur");
+        if(trouv==false){
+            printf("erreur renvoie nullligne");
             return NULL;
         }
     }
