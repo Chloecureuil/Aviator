@@ -44,9 +44,8 @@ void pack_creation_aeroport(){
   printf("a\n");
   //ciel_av->liste_ciel=ajout_fin(ciel_av->liste_ciel,creer_avion());
   //parking_av->liste_parking=ajout_fin(parking_av->liste_parking,creer_avion());
-  debug_afficher_liste_avion(aiguillage(ciel_av->liste_ciel,tab)->liste_piste);
+  debug_afficher_liste_avion(piste_plus_occupée(tab)->liste_piste);
   sauvergarde(tab,parking_av,ciel_av);
-
   // liste = suprr_debut(liste);
   // printf("Nombre d'avions après suppression: %d\n", liste.nb_elements);
 }

@@ -38,11 +38,11 @@ bool verif_limite_file(piste *liste){
 }*/
 
 piste* piste_plus_occupée(piste* tab[3]){
-    int plus_petit=compte_taille(tab[0]);
+    int plus_grand=compte_taille(tab[0]->liste_piste);
     int indice=0;
     for(int i=0; i!=3; i++){
-        if(plus_petit>compte_taille(tab[i])){
-            plus_petit=compte_taille(tab[i]);
+        if(plus_grand<compte_taille(tab[i]->liste_piste)){
+            plus_grand=compte_taille(tab[i]->liste_piste);
             indice=i;
         }
     }
