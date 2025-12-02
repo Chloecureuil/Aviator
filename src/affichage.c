@@ -4,7 +4,7 @@
 #include "../include/affichage.h"
 #include <time.h>
 
-void affichage_principale(){
+void affichage_principal(){
     printf("======================================================\n");
     printf("\x1b[36mAEROPORT INTERNATIONAL DE TOULON - MONITORING\x1b[0m\n");
     printf("======================================================\n");
@@ -21,8 +21,9 @@ void affichage_principale(){
     affichage_ciel();
 
     printf("------------------------------------------------------\n");
-    printf("SYSTEME AUTOMATISE : Mise a jour toutes les 5 secondes\n");
+    printf("SYSTEME AUTOMATISE : Mise a jour toutes les 2 secondes\n");
     printf("======================================================\n");
+    printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
 }
 void affiche_date_heure(){
     time_t maintenant;

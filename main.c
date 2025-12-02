@@ -9,6 +9,9 @@
 #include "include/pistes.h"
 #include "include/verifs.h"
 
+#include <unistd.h>
+#include <termios.h>
+#include <sys/select.h>
 
 void pack_creation_aeroport(){
 
@@ -22,9 +25,6 @@ void pack_creation_aeroport(){
   }
   
   chargement(tab, parking_av, ciel_av);
-  printf("%d", compte_taille(tab[0]->liste_piste));
-
-  chargement(tab,parking_av,ciel_av);
   //sauvergarde(tab,parking_av,ciel_av);
 
 
@@ -47,22 +47,59 @@ void pack_creation_aeroport(){
   aiguillage(ciel_av->liste_ciel,tab);
   sauvergarde(tab,parking_av,ciel_av);
 
-  /*int entree=-1;
-  while(entree!=0 ){
-    int temp_attente= rand()%5;
-    sleep(temp_attente);
-    printf("a\n");
-  }*/
   // liste = suprr_debut(liste);
   // printf("Nombre d'avions après suppression: %d\n", liste.nb_elements);
 }
 
 
-int main(int argc, char **argv){  
-  
+// AUTOMATISATION
+struct termios original_tty;
+
+void enableRawMode() {
+    struct termios raw;
+    tcgetattr(STDIN_FILENO, &original_tty);
+    raw = original_tty;
+
+    raw.c_lflag &= ~(ICANON | ECHO); // Désactive buffer ligne + echo
+    tcsetattr(STDIN_FILENO, TCSANOW, &raw);
+}
+
+void disableRawMode() {
+    tcsetattr(STDIN_FILENO, TCSANOW, &original_tty);
+}
+
+int kbhit() {
+    struct timeval tv = {0, 0};
+    fd_set fds;
+    FD_ZERO(&fds);
+    FD_SET(STDIN_FILENO, &fds);
+    return select(1, &fds, NULL, NULL, &tv);
+}
+
+int main() {
+
+  //CODE NON AUTOMATISÉ
   pack_creation_aeroport();
 
-  // affichage_principale();
+  enableRawMode();
+  // printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
+  while (1) {
+      //CODE AUTOMATISÉ
+      affichage_principal();
+      sleep(2);
+      system("clear");
 
+      usleep(100000); // simulation d’un travail (100ms)
+      // Vérifie si une touche a été pressée
+      if (kbhit()) {
+          char c = getchar();
+          if (c == 'q') {
+              printf("\nArrêt demandé.\n");
+              break;
+          }
+      }
+  }
+  disableRawMode();
+  
   return 0;
 }

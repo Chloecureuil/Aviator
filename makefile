@@ -25,4 +25,4 @@ verifs.o: src/verifs.c
 	gcc -c src/verifs.c
 
 clean:
-	rm -f main main.o
+	rm -f main *.o
