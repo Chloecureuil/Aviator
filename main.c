@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include "include/affichage.h"
 #include "include/fichiers.h"
 #include "include/listes.h"
@@ -12,24 +13,16 @@
 #include <termios.h>
 #include <sys/select.h>
 
-void pack_creation_aeroport(){
 
-  
-
-  // printf("\nAvion dans le ciel:\n");
-  // debug_afficher_liste_avion(ciel_av->liste_ciel);
-  // printf("\nAvion dans le parking:\n");
-  // debug_afficher_liste_avion(parking_av->liste_parking);
-  // printf("\n");
-
-  // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
-  // debug_afficher_liste_avion(tab[0]->liste_piste);
-  // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
-  // debug_afficher_liste_avion(tab[1]->liste_piste);
-  // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
-  // debug_afficher_liste_avion(tab[2]->liste_piste);
-
-}
+// printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
+// debug_afficher_liste_avion(tab[0]->liste_piste);
+// printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
+// debug_afficher_liste_avion(tab[1]->liste_piste);
+// printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
+// debug_afficher_liste_avion(tab[2]->liste_piste);
+// printf("a\n");
+// debug_afficher_liste_avion(aiguillage(ciel_av->liste_ciel,tab)->liste_piste);
+// // sauvergarde(tab,parking_av,ciel_av);
 
 
 // AUTOMATISATION
@@ -70,6 +63,7 @@ int main() {
   
   enableRawMode();
   while (1) {
+  printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
       //CODE AUTOMATISÉ
       affichage_principal();
       sleep(2);
@@ -83,13 +77,12 @@ int main() {
               printf("\nArrêt demandé.\n");
               break;
           }
-        if ( c == 's' )
-          {
+          if ( c == 's' ) {
             printf("Sauvegarde en cours...\n");
             sauvergarde(tab,parking_av,ciel_av);
           }
       }
-  }
+  }*/
   disableRawMode();
   
   return 0;
