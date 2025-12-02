@@ -44,7 +44,7 @@ void pack_creation_aeroport(){
   printf("a\n");
   //ciel_av->liste_ciel=ajout_fin(ciel_av->liste_ciel,creer_avion());
   //parking_av->liste_parking=ajout_fin(parking_av->liste_parking,creer_avion());
-  aiguillage(ciel_av->liste_ciel,tab);
+  debug_afficher_liste_avion(aiguillage(ciel_av->liste_ciel,tab)->liste_piste);
   sauvergarde(tab,parking_av,ciel_av);
 
   // liste = suprr_debut(liste);
@@ -83,7 +83,7 @@ int main() {
 
   enableRawMode();
   // printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
-  while (1) {
+  /*while (1) {
       //CODE AUTOMATISÉ
       affichage_principal();
       sleep(2);
@@ -98,7 +98,7 @@ int main() {
               break;
           }
       }
-  }
+  }*/
   disableRawMode();
   
   return 0;

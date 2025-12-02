@@ -61,27 +61,21 @@ piste* aiguillage(Liste_Avion avion, piste* tab[3]){
         return tab[indice_bonne_piste];
     }
     else if(avion.premier->cat_avion==LEGER){
-        bool trouve=false;
-        int indice=0;
-        for (int i=0; i!=3; i++){
-            if(tab[i]->cat_piste==PETIT || tab[i]->cat_piste==MOYEN){
-                trouve == true;
-                indice=i;
-            }
-        }
-        if (trouve==false){
-            printf("erreur");
-            return NULL;
-        }
-        int plus_petit=compte_taille(tab[indice]->liste_piste);
-        int indice_bonne_piste=0;
-        for(int i=0; i!=3;i++){
-            if(compte_taille(tab[i]->liste_piste)<plus_petit && tab[i]->cat_piste!=GRAND){//si plus_petit plus grand que le nbr d'avion ds la piste actuel, plus petit prend le nbr d'avion de la piste ET QUE C PAS UNE GRANDE PISTE
+        int indice_moins_occup;
+        int plus_petit=0;
+        for(int i=0; i!=3; i++){
+            if(tab[i]->cat_piste== MOYEN || tab[i]->cat_piste==PETIT){
                 plus_petit=compte_taille(tab[i]->liste_piste);
-                indice_bonne_piste=i;
+                indice_moins_occup=i;
             }
         }
-        return tab[indice_bonne_piste];
+        for(int i=0; i!=3;i++){
+            if(compte_taille(tab[i]->liste_piste)<plus_petit && (tab[i]->cat_piste== MOYEN || tab[i]->cat_piste==PETIT)){
+                plus_petit=compte_taille(tab[i]->liste_piste);
+                indice_moins_occup=i;
+            }
+        }
+        return tab[indice_moins_occup];
     }else{ // avion de ligne donc
         bool trouve=false;
         int indice=0;

@@ -1,0 +1,8 @@
+Piste: id: 11 , longueur: 66000.000000 , limite: 10, categorie: 0, occuper:1 
+grande , id: 1 categorie: 0 etat:1 passagers:1 ;
+grande , id: 1 categorie: 0 etat:1 passagers:1 ;
+Piste: id: 22 , longueur: 17000.000000 , limite: 7, categorie: 1, occuper:0 
+moyenne , id: 1 categorie: 0 etat:1 passagers:1 ;
+Piste: id: 33 , longueur: 99000.000000 , limite: 5, categorie: 2, occuper:1 
+petite , id: 1 categorie: 0 etat:1 passagers:1 ;
+petite , id: 1 categorie: 0 etat:1 passagers:1 ;
