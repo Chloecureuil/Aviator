@@ -11,6 +11,7 @@
 
 void pack_creation_aeroport(){
 
+  // Liste_Avion liste_avions = creer_liste_avion();
   parking* parking_av = creer_parking();
   ciel* ciel_av = creer_ciel();
   piste* tab[3];
@@ -19,6 +20,9 @@ void pack_creation_aeroport(){
   for(int i=0; i!=3; i++){
     tab[i] = creer_piste(i);
   }
+
+  // avion* avion1 = creer_avion();
+  // liste_avions = ajout_fin(liste_avions, avion1);
   
   chargement(tab, parking_av, ciel_av);
 

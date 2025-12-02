@@ -15,14 +15,14 @@ void affichage_principale(){
 
     avion* avion1 = creer_avion();
     avion* avion2 = creer_avion();
-    // avion* avion3 = creer_avion();
+    avion* avion3 = creer_avion();
 
     //TODO AJOUT AUTO DES AVIONS DANS LES LISTES APPROPRIEES ET LES PISTES
 
     Liste_Avion liste_avions = creer_liste_avion();
     liste_avions = ajout_fin(liste_avions, avion1);
     liste_avions = ajout_fin(liste_avions, avion2);
-    // liste_avions = ajout_fin(liste_avions, avion3);
+    liste_avions = ajout_fin(liste_avions, avion3);
 
     printf("======================================================\n");
     printf("\x1b[36mAEROPORT INTERNATIONAL DE TOULON - MONITORING\x1b[0m\n");
@@ -35,9 +35,9 @@ void affichage_principale(){
     printf("------------------------------------------------------\n");
     affichage_grande_piste(liste_avions);
     printf("------------------------------------------------------\n");
-    // affiche_liste_parking(park);
+    affiche_liste_parking(park);
     printf("------------------------------------------------------\n");
-    // affiche_liste_ciel(ciel);
+    affiche_liste_ciel(ciel);
     printf("------------------------------------------------------\n");
     affichage_liste_avions(liste_avions);
     printf("------------------------------------------------------\n");
@@ -118,47 +118,32 @@ void affichage_grande_piste(Liste_Avion liste_avions){ //en attendant de faire l
 
 void affiche_liste_parking(parking* park){
     printf("\x1b[4m AVIONS AU PARKING \x1b[0m\n\n");
-    int compteur = 0;
-    for(int j=0; j<4; j++){
-        for(int k=0; k<4; k++){
-            compteur ++;
-            if(compteur < 10){
-                printf("\x1b[1m|\x1b[0m");
-                // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" 0%d : %s ", compteur, park->liste_parking.premier->nom);
-            }
-            else{
-                printf("\x1b[1m|\x1b[0m");
-                // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" %d : %s ", compteur, park->liste_parking.premier->nom);
-            }
+    int taille = compte_taille(park->liste_parking);
+    for(int j=0; j<taille; j++){
+        while(park->liste_parking.premier != NULL){
+            printf("\n");
+            printf("\x1b[1m|\x1b[0m");
+            // Condition pour changer la couleur de l'avion en fonction de son état=
+            printf(" %5s ", park->liste_parking.premier->nom);
+            printf("\x1b[1m|\x1b[0m");
+            park->liste_parking.premier = park->liste_parking.premier->suiv;
         }
-        printf("\x1b[1m|\x1b[0m");
-        printf("\n");
     }
     printf("\n");
 }
 
 void affiche_liste_ciel(ciel* ciel){
-    printf("\x1b[4m AVIONS EN VOL \x1b[0m\n\n");
-    ciel = creer_ciel();
-    int compteur = 0;
-    for(int j=0; j<4; j++){
-        for(int k=0; k<4; k++){
-            compteur ++;
-            if(compteur < 10){
-                printf("\x1b[1m|\x1b[0m");
-                // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" 0%d : %s ", compteur, ciel->liste_ciel.premier->nom);
-            }
-            else{
-                printf("\x1b[1m|\x1b[0m");
-                // Condition pour changer la couleur de l'avion en fonction de son état
-                printf(" %d : %s ", compteur, ciel->liste_ciel.premier->nom);
-            }
+    printf("\x1b[4m AVIONS AU CIEL \x1b[0m\n\n");
+    int taille = compte_taille(ciel->liste_ciel);
+    for(int j=0; j<taille; j++){
+        while(ciel->liste_ciel.premier != NULL){
+            printf("\n");
+            printf("\x1b[1m|\x1b[0m");
+            // Condition pour changer la couleur de l'avion en fonction de son état=
+            printf(" %5s ", ciel->liste_ciel.premier->nom);
+            printf("\x1b[1m|\x1b[0m");
+            ciel->liste_ciel.premier = ciel->liste_ciel.premier->suiv;
         }
-        printf("\x1b[1m|\x1b[0m");
-        printf("\n");
     }
     printf("\n");
 }
