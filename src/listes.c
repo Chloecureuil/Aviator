@@ -1,4 +1,5 @@
 #include "../include/listes.h"
+#include "../include/verifs.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -48,32 +49,51 @@ Liste_Avion suprr_debut(Liste_Avion liste){
 
 piste* aiguillage(Liste_Avion avion, piste* tab[3]){
     printf("test");
-    if(avion.premier==AFFAIRE){
-        int plus_petit=;
+    if(avion.premier->cat_avion==AFFAIRE){
+        int plus_petit=compte_taille(tab[0]->liste_piste);
         int indice_bonne_piste=0;
         for(int i=0; i!=3;i++){
-            if(compte_taille(tab[i]>)){//si plus_petit plus grand que le nbr d'avion ds la piste actuel, plus petit prend le nbr d'avion de la piste
-                plus_petit=;
+            if(compte_taille(tab[i]->liste_piste)<plus_petit){//si plus_petit plus grand que le nbr d'avion ds la piste actuel, plus petit prend le nbr d'avion de la piste
+                plus_petit=compte_taille(tab[i]->liste_piste);
                 indice_bonne_piste=i;
             }
         }
         return tab[indice_bonne_piste];
-    }else if(avion.premier==LEGER){
-        int plus_petit=;
+    }
+    else if(avion.premier->cat_avion==LEGER){
+        bool trouve=false;
+        int indice=0;
+        for (int i=0; i!=3; i++){
+            if(tab[i]->cat_piste==PETIT || tab[i]->cat_piste==MOYEN){
+                trouve == true;
+                indice=i;
+            }
+        }
+        if (trouve==false){
+            printf("erreur");
+            return NULL;
+        }
+        int plus_petit=compte_taille(tab[indice]->liste_piste);
         int indice_bonne_piste=0;
         for(int i=0; i!=3;i++){
-            if(){//si plus_petit plus grand que le nbr d'avion ds la piste actuel, plus petit prend le nbr d'avion de la piste ET QUE C PAS UNE GRANDE PISTE
-                plus_petit=;
+            if(compte_taille(tab[i]->liste_piste)<plus_petit && tab[i]->cat_piste!=GRAND){//si plus_petit plus grand que le nbr d'avion ds la piste actuel, plus petit prend le nbr d'avion de la piste ET QUE C PAS UNE GRANDE PISTE
+                plus_petit=compte_taille(tab[i]->liste_piste);
                 indice_bonne_piste=i;
             }
         }
         return tab[indice_bonne_piste];
     }else{ // avion de ligne donc
-        int indice_bonne_piste=0;
-        for(int i=0; i!=3;i++){
-            if(){//si la piste est une grande piste
+        bool trouve=false;
+        int indice=0;
+        for (int i=0; i!=3; i++){
+            if(tab[i]->cat_piste==GRAND){
+                trouve == true;
                 return tab[i];
             }
+        }
+        if (trouve==false){
+            printf("erreur");
+            return NULL;
         }
     }
     return NULL;
