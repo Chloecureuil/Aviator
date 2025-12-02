@@ -36,7 +36,6 @@ typedef struct Parking
 
 typedef struct Ciel
 {
-    int ID_counter;
     Liste_Avion liste_ciel;
 } ciel;
 
