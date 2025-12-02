@@ -2,17 +2,18 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
-#include "../include/verifs.h"
 #include "../include/avions.h"
+#include "../include/verifs.h"
 
-// int compte_taille_piste(piste *liste){
-//     int compteur = 0;
-//     while(liste != NULL){
-//         compteur++;
-//         liste = liste->suiv;
-//     }
-//     return compteur;
-// }
+int compte_taille(Liste_Avion liste){
+    int cmpt=0;
+    avion* temp=liste.premier;
+    while(temp!=NULL){
+        cmpt++;
+        temp=temp->suiv;
+    }
+    return cmpt;
+}
 
 // bool verif_limite_parking(parking *liste){
 //     int limite = 0;
@@ -24,6 +25,7 @@
 //         return false;
 //     }
 // }
+
 
 // bool verif_limite_file(piste *liste){
 //     int limite = 0;

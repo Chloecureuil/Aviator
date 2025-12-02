@@ -1,25 +1,57 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include "include/affichage.h"
 #include "include/fichiers.h"
 #include "include/listes.h"
 #include "include/avions.h"
+#include "include/pistes.h"
+#include "include/verifs.h"
 
-int main(int argc, char **argv){  
-  parking* parking_av=creer_parking();
-  ciel* ciel_av=creer_ciel();
-  piste* tab[3];
-  for(int i=0; i!=3; i++){
-    tab[i]=creer_piste(i);
-  }
+#include <unistd.h>
+#include <termios.h>
+#include <sys/select.h>
 
-  changement_liste(parking_av->liste_parking , tab[1]->liste_piste , tab, ciel_av, parking_av);
+// AUTOMATISATION
+struct termios original_tty;
 
+void enableRawMode()
+{
+  struct termios raw;
+  tcgetattr(STDIN_FILENO, &original_tty);
+  raw = original_tty;
 
-  //compte_taille_piste(tab);
-  // verif_limite_file(tab);
-  
+  raw.c_lflag &= ~(ICANON | ECHO); // Désactive buffer ligne + echo
+  tcsetattr(STDIN_FILENO, TCSANOW, &raw);
+}
+
+void disableRawMode()
+{
+  tcsetattr(STDIN_FILENO, TCSANOW, &original_tty);
+}
+
+int kbhit()
+{
+  struct timeval tv = {0, 0};
+  fd_set fds;
+  FD_ZERO(&fds);
+  FD_SET(STDIN_FILENO, &fds);
+  return select(1, &fds, NULL, NULL, &tv);
+}
+
+int main()
+{
+
+  // CODE NON AUTOMATISÉ
+  parking *parking_av = creer_parking();
+  ciel *ciel_av = creer_ciel();
+  piste *tab[3];
+  changement_liste(parking_av->liste_parking, tab[1]->liste_piste, tab, ciel_av, parking_av);
+
+  // compte_taille_piste(tab);
+  //  verif_limite_file(tab);
+
   // chargement(tab,parking_av,ciel_av);
 
   // printf("\nCiel:\n");
@@ -27,7 +59,7 @@ int main(int argc, char **argv){
   // printf("\nParking:\n");
   // debug_afficher_liste_avion(parking_av->liste_parking);
   // printf("\n");
-  
+
   // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
   // debug_afficher_liste_avion(tab[0]->liste_piste);
   // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
@@ -38,19 +70,27 @@ int main(int argc, char **argv){
   // ciel_av->liste_ciel=ajout_fin(ciel_av->liste_ciel,creer_avion());
   // parking_av->liste_parking=ajout_fin(parking_av->liste_parking,creer_avion());
 
-  sauvergarde(tab,parking_av,ciel_av);
+  sauvergarde(tab, parking_av, ciel_av);
 
-  //avion avion_1 =creer_avion();
-  //system("cls");  // Efface la console Windows
-  //affichage_principale();
-  //creer_liste_avion();
-  // affichage_liste_avions();
+  enableRawMode();
+  // printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
+  /*while (1) {
+      //CODE AUTOMATISÉ
+      affichage_principal();
+      sleep(2);
+      system("clear");
 
-  /*Liste_Avion liste = creer_liste_avion();
-  avion* a = creer_avion();
-  liste = ajout_fin(liste, a);
-  printf("Avion ID dans la liste: %d\n", liste.premier->id);
-  liste = suprr_debut(liste);
-  printf("Nombre d'avions après suppression: %d\n", liste.nb_elements);*/
+      usleep(100000); // simulation d’un travail (100ms)
+      // Vérifie si une touche a été pressée
+      if (kbhit()) {
+          char c = getchar();
+          if (c == 'q') {
+              printf("\nArrêt demandé.\n");
+              break;
+          }
+      }
+  }*/
+  disableRawMode();
+
   return 0;
 }

@@ -11,11 +11,10 @@ struct Liste_Avion
     avion *dernier;
 };
 
-typedef enum
-{
-    GRAND,
-    MOYEN,
-    PETIT
+typedef enum {
+    GRAND, //affaire, ligne
+    MOYEN, //affaire, leger
+    PETIT //affaire, leger
 } Categorie_piste;
 
 typedef struct Piste
@@ -49,5 +48,7 @@ Liste_Avion suprr_debut(Liste_Avion liste); // normalement comportement file
 Liste_Avion ajout_fin(Liste_Avion liste, avion *a);
 piste* aiguillage(Liste_Avion avion, piste*tab);
 
+
+piste* aiguillage(Liste_Avion avion, piste* tab[3]);
 
 #endif // LISTES_H
