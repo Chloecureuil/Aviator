@@ -21,9 +21,8 @@ void affichage_principal(){
     affichage_ciel();
 
     printf("------------------------------------------------------\n");
-    printf("SYSTEME AUTOMATISE : Mise a jour toutes les 2 secondes\n");
+    printf("SYSTEME AUTOMATISE : Mise à jour toutes les 2 secondes\n");
     printf("======================================================\n");
-    printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
 }
 void affiche_date_heure(){
     time_t maintenant;

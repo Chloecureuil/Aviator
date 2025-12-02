@@ -51,37 +51,76 @@ int kbhit() {
 
 int main() {
 
+  system("clear");
+  printf("Bienvenue dans Aviator - Système de gestion d'aéroport automatisé\n");
+  printf("            __/\\__\n");
+  printf("           `==/ \\==`\n");
+  printf(" ____________/_ /\\___________\n");
+  printf("/____________________________\\ \n");
+  printf("  __||__||__/.--.\\__||__||__\n");
+  printf(" /__|___|___( >< )___|___|__\\ \n");
+  printf("           _/`--`\\_\n");
+  printf("          (/------\\)\n");
+  sleep(3);
+  system("clear");
+
   //CODE NON AUTOMATISÉ
-  parking* parking_av = creer_parking();
-  ciel* ciel_av = creer_ciel();
   piste* tab[3];
+  parking* parking_av;
+  ciel* ciel_av;
 
+  // Création des pistes
   for(int i=0; i!=3; i++){
-    tab[i] = creer_piste(i);
+      tab[i] = creer_piste(i);
   }
+  // Création du parking
+  parking_av = creer_parking();
+  // Création du ciel
+  ciel_av = creer_ciel();
+  // Chargement des données sauvegardées
   chargement(tab, parking_av, ciel_av);
-  
-  enableRawMode();
-  while (1) {
-  printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
-      //CODE AUTOMATISÉ
-      affichage_principal();
-      sleep(2);
-      system("clear");
 
-      usleep(100000); // simulation d’un travail (100ms)
-      // Vérifie si une touche a été pressée
-      if (kbhit()) {
-          char c = getchar();
-          if (c == 'q') {
-              printf("\nArrêt demandé.\n");
-              break;
-          }
-          if ( c == 's' ) {
-            printf("Sauvegarde en cours...\n");
+  enableRawMode();
+
+
+  while (1) {
+    //CODE AUTOMATISÉ
+    affichage_principal();
+    printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
+    sleep(2);
+    system("clear");
+
+    usleep(100000); // simulation d’un travail (100ms)
+    // Vérifie si une touche a été pressée
+    if (kbhit()) {
+        char c = getchar();
+        if (c == 'q') {
+            printf("\nArrêt demandé.\n");
+            sleep(1.5);
+            printf("Sauvegarde des données en cours...\n");
+            sleep(1);
+            printf("A bientôt cher aviateur !\n");
             sauvergarde(tab,parking_av,ciel_av);
-          }
-      }
+            printf("                            _                         \n");         
+            printf("              (`  ).                   _           \n");
+            printf("             (     ).              .:(`  )`.       \n");
+            printf(")           _(       '`.          :(   .    )      \n");
+            printf("        .=(`(      .   )     .--  `.  (    ) )      \n");
+            printf("       ((    (..__.:'-'   .+(   )   ` _`  ) )         \n");        
+            printf("`.     `(       ) )       (   .  )     (   )  ._   \n");
+            printf("  )      ` __.:'   )     (   (   ))     `-'.-(`  ) \n");
+            printf(")  )  ( )       --'       `- __.'         :(      )) \n");
+            printf(".-'  (_.'          .')                    `(    )  ))\n");
+            printf("                  (_  )                     ` __.:'   \n");
+            sleep(3);
+            system("clear");
+            break;
+        }
+        if ( c == 's' ) {
+          printf("Sauvegarde en cours...\n");
+          sauvergarde(tab,parking_av,ciel_av);
+        }
+    }
   }
   disableRawMode();
   
