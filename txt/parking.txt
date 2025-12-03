@@ -1,4 +1,2 @@
 Limite : 20 
-Ss , id: 1 categorie: 0 etat:0 passagers:77 ;
-np , id: 1 categorie: 0 etat:0 passagers:175 ;
-»p , id: 1 categorie: 2 etat:0 passagers:147 ;
+Ær , id: 991 categorie: 1 etat:0 passagers:79 ;
