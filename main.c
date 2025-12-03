@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <time.h>
 #include "include/affichage.h"
 #include "include/fichiers.h"
 #include "include/listes.h"
@@ -70,8 +71,11 @@ int main()
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
   debug_afficher_liste_avion(tab[2]->liste_piste);
   printf("\n");
+=======
 
-  changement_liste(&ciel_av->liste_ciel, &tab[1]->liste_piste, tab, ciel_av, parking_av);
+// debug_afficher_liste_avion(aiguillage(ciel_av->liste_ciel,tab)->liste_piste);
+
+ changement_liste(&ciel_av->liste_ciel, &tab[1]->liste_piste, tab, ciel_av, parking_av);
 
   printf("\nCiel:\n");
   debug_afficher_liste_avion(ciel_av->liste_ciel);
@@ -90,8 +94,8 @@ int main()
   // sauvergarde(tab, parking_av, ciel_av);
 
   enableRawMode();
-  // printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
-  /*while (1) {
+  while (1) {
+  printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
       //CODE AUTOMATISÉ
       affichage_principal();
       sleep(2);
@@ -105,9 +109,12 @@ int main()
               printf("\nArrêt demandé.\n");
               break;
           }
+          if ( c == 's' ) {
+            printf("Sauvegarde en cours...\n");
+            sauvergarde(tab,parking_av,ciel_av);
+          }
       }
-  }*/
+  }
   disableRawMode();
-
   return 0;
 }

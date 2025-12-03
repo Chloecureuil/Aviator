@@ -1,2 +1,3 @@
 Limite : 20 
 test , id: 2 categorie: 1 etat:1 passagers:1 ;
+Ćr , id: 991 categorie: 1 etat:0 passagers:79 ;
