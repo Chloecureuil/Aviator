@@ -71,7 +71,6 @@ int main()
   printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
   debug_afficher_liste_avion(tab[2]->liste_piste);
   printf("\n");
-=======
 
 // debug_afficher_liste_avion(aiguillage(ciel_av->liste_ciel,tab)->liste_piste);
 
@@ -91,7 +90,7 @@ int main()
   debug_afficher_liste_avion(tab[2]->liste_piste);
   printf("\n");
 
-  // sauvergarde(tab, parking_av, ciel_av);
+  // sauvegarde(tab, parking_av, ciel_av);
 
   enableRawMode();
   while (1) {
@@ -111,7 +110,7 @@ int main()
           }
           if ( c == 's' ) {
             printf("Sauvegarde en cours...\n");
-            sauvergarde(tab,parking_av,ciel_av);
+            sauvegarde(tab,parking_av,ciel_av);
           }
       }
   }
