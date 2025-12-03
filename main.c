@@ -47,30 +47,47 @@ int main()
   parking *parking_av = creer_parking();
   ciel *ciel_av = creer_ciel();
   piste *tab[3];
-  changement_liste(parking_av->liste_parking, tab[1]->liste_piste, tab, ciel_av, parking_av);
+  for (int i = 0; i != 3; i++)
+  {
+    tab[i] = creer_piste(i);
+  }
 
   // compte_taille_piste(tab);
   //  verif_limite_file(tab);
 
-  // chargement(tab,parking_av,ciel_av);
+  chargement(tab, parking_av, ciel_av);
 
-  // printf("\nCiel:\n");
-  // debug_afficher_liste_avion(ciel_av->liste_ciel);
-  // printf("\nParking:\n");
-  // debug_afficher_liste_avion(parking_av->liste_parking);
-  // printf("\n");
+  printf("\nCiel:\n");
+  debug_afficher_liste_avion(ciel_av->liste_ciel);
+  printf("\nParking:\n");
+  debug_afficher_liste_avion(parking_av->liste_parking);
+  printf("\n");
 
-  // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
-  // debug_afficher_liste_avion(tab[0]->liste_piste);
-  // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
-  // debug_afficher_liste_avion(tab[1]->liste_piste);
-  // printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
-  // debug_afficher_liste_avion(tab[2]->liste_piste);
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
+  debug_afficher_liste_avion(tab[0]->liste_piste);
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
+  debug_afficher_liste_avion(tab[1]->liste_piste);
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
+  debug_afficher_liste_avion(tab[2]->liste_piste);
+  printf("\n");
 
-  // ciel_av->liste_ciel=ajout_fin(ciel_av->liste_ciel,creer_avion());
-  // parking_av->liste_parking=ajout_fin(parking_av->liste_parking,creer_avion());
+  changement_liste(&ciel_av->liste_ciel, &tab[1]->liste_piste, tab, ciel_av, parking_av);
 
-  sauvergarde(tab, parking_av, ciel_av);
+  printf("\nCiel:\n");
+  debug_afficher_liste_avion(ciel_av->liste_ciel);
+  printf("\nParking:\n");
+  debug_afficher_liste_avion(parking_av->liste_parking);
+  printf("\n");
+
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
+  debug_afficher_liste_avion(tab[0]->liste_piste);
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
+  debug_afficher_liste_avion(tab[1]->liste_piste);
+  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
+  debug_afficher_liste_avion(tab[2]->liste_piste);
+  printf("\n");
+
+  // sauvergarde(tab, parking_av, ciel_av);
 
   enableRawMode();
   // printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
