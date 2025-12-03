@@ -12,9 +12,7 @@ avion* creer_avion()
     char nom_avion[50];
     av->prec = NULL;
     av->suiv = NULL;
-    int dern_id = 0;
-    chargement_fichier_id(&dern_id);
-    av->id = dern_id + 1;
+    av->id = rand() % 10000;
     av->nb_passagers = (rand() % 300) + 1; 
     int cat= rand() % 3;
     int nom = rand() % 7;
