@@ -11,7 +11,6 @@ struct Liste_Avion
     avion *dernier;
 };
 
-
 typedef enum {
     GRAND, //affaire, ligne
     MOYEN, //affaire, leger
@@ -41,10 +40,13 @@ typedef struct Ciel
 
 void debug_afficher_liste_avion(Liste_Avion liste);
 Liste_Avion creer_liste_avion();
-Liste_Avion changement_liste (Liste_Avion liste_depart, Liste_Avion liste_arrivee, avion* a);
+void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, piste **tab, ciel *c, parking *pk);
+void Clignotement(char *texte);
+void transfert_premier(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee);
+void avion_bonne_piste();
+Liste_Avion suppr_total_debut(Liste_Avion liste);
 Liste_Avion suprr_debut(Liste_Avion liste); // normalement comportement file
-Liste_Avion ajout_fin(Liste_Avion liste, avion* a);
-
+Liste_Avion ajout_fin(Liste_Avion liste, avion *a);
 piste* aiguillage(Liste_Avion avion, piste* tab[3]);
 
 #endif // LISTES_H

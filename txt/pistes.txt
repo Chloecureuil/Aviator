@@ -6,6 +6,6 @@ moyenne , id: 1 categorie: 0 etat:1 passagers:1 ;
 moyenne , id: 1 categorie: 0 etat:1 passagers:1 ;
 moyenne , id: 1 categorie: 0 etat:1 passagers:1 ;
 Piste: id: 33 , longueur: 99000.000000 , limite: 5, categorie: 2, occuper:1 
-petite , id: 1 categorie: 0 etat:1 passagers:1 ;
+petite , id: 2 categorie: 0 etat:1 passagers:1 ;
 petite , id: 1 categorie: 0 etat:1 passagers:1 ;
 petite , id: 1 categorie: 0 etat:1 passagers:1 ;

@@ -2,11 +2,8 @@
 #define PISTES_H
 
 #include "listes.h"
-#include <stdbool.h> 
+#include <stdbool.h>
 
-void affiche_liste_parking(parking park);
-void affiche_liste_piste(piste pist);
-void affiche_liste_ciel(ciel c);
 
 piste* creer_piste(Categorie_piste cat_piste); 
 // Crée une piste choisie au lieu de toutes les créer en même temps
