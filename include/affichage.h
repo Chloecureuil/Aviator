@@ -3,12 +3,11 @@
 
 #include "pistes.h"
 
-void affichage_principale();
-void affichage_principal();
+void affichage_principal(ciel* ciel_av, parking* parking_av, piste* tab[3]);
 void affiche_date_heure();
-void affichage_petite_piste(piste* liste_piste);
-void affichage_moyenne_piste(piste* liste_piste);
-void affichage_grande_piste(piste* liste_piste);
+void affichage_petite_piste(piste* tab[]);
+void affichage_moyenne_piste(piste* tab[]);
+void affichage_grande_piste(piste* tab[]);
 void affiche_liste_parking(parking* park);
 void affiche_liste_ciel(ciel* ciel);
 void affichage_liste_avions(Liste_Avion liste_avions);
