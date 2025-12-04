@@ -137,7 +137,19 @@ void chargement_fichier_parking(parking* parking_avions){
     fclose(fichier);
 }
 
-int sauvergarde(piste* tab[3], parking* parking_av, ciel* ciel_av){
+
+// UNSED je la laisse si un jour on en a besoin
+/*
+void chargement_fichier_id(int* id_compte){
+    FILE *fichier = fopen("./txt/parking.txt", "r");
+    if (fichier != NULL) {
+        fscanf(fichier, "id: %d\n", id_compte);
+        fclose(fichier);
+    }
+}
+*/
+
+int sauvegarde(piste* tab[3], parking* parking_av, ciel* ciel_av){
     if(sauvegarde_fichier_parking(parking_av)==-1 || sauvegarde_fichier_ciel(ciel_av)==-1 || sauvegarde_fichier_piste(tab)==-1){
         printf("erreur");
         return -1;

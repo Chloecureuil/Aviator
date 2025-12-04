@@ -12,6 +12,16 @@ typedef enum {
     SOL
 } Etat;
 
+typedef enum {
+    BOEING,
+    AIRBUS,
+    CESSNA,
+    DASSAULT,
+    FALCON,
+    EMBRAER,
+    DIAMOND
+} Nom_Avion;
+
 typedef struct avion avion;
 struct avion{
     int id;
@@ -26,5 +36,6 @@ struct avion{
 avion* creer_avion();
 const char* categorie_to_string(Categorie_avion c);
 const char* etat_to_string(Etat e);
+const char* nom_avion_to_string(Nom_Avion n);
 
 #endif // AVIONS_H
