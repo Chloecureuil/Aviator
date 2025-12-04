@@ -50,8 +50,8 @@ void affiche_date_heure(){
 void affichage_petite_piste(piste* tab[]){ //en attendant de faire les pistes
     printf("\x1b[4m Petite piste \x1b[0m\n\n");
     printf("FILE DECOLLAGE :\n");
-    Liste_Avion tmp= tab[0]->liste_piste;
-    int taille = compte_taille(tab[0]->liste_piste);
+    Liste_Avion tmp= tab[2]->liste_piste;
+    int taille = compte_taille(tab[2]->liste_piste);
     for(int j=0; j<taille; j++){
         while(tmp.premier != NULL){
             printf("\n");
@@ -88,8 +88,8 @@ void affichage_moyenne_piste(piste* tab[]){ //en attendant de faire les pistes
 void affichage_grande_piste(piste* tab[]){ //en attendant de faire les pistes
     printf("\x1b[4m Grande piste \x1b[0m\n\n");
     printf("FILE DECOLLAGE :\n");
-    Liste_Avion tmp= tab[2]->liste_piste;
-    int taille = compte_taille(tab[2]->liste_piste);
+    Liste_Avion tmp= tab[0]->liste_piste;
+    int taille = compte_taille(tab[0]->liste_piste);
     for(int j=0; j<taille; j++){
         while(tmp.premier != NULL){
             printf("\n");
