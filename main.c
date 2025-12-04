@@ -120,7 +120,7 @@ int main()
             printf("Sauvegarde des données en cours...\n");
             sleep(1);
             printf("A bientôt cher aviateur !\n");
-            sauvergarde(tab,parking_av,ciel_av);
+            sauvegarde(tab,parking_av,ciel_av);
             printf("                            _                         \n");         
             printf("              (`  ).                   _           \n");
             printf("             (     ).              .:(`  )`.       \n");
@@ -138,7 +138,7 @@ int main()
         }
         if ( c == 's' ) {
           printf("Sauvegarde en cours...\n");
-          sauvergarde(tab,parking_av,ciel_av);
+          sauvegarde(tab,parking_av,ciel_av);
         }
     }
   }
