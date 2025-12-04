@@ -5,7 +5,10 @@
 #include "../include/fichiers.h"
 #include <assert.h>
 
-avion* creer_avion()
+// #include <locale.h>
+// #include <windows.h>
+
+avion *creer_avion()
 {
     avion *av = malloc(sizeof(avion));
     assert(av != NULL);
@@ -13,11 +16,13 @@ avion* creer_avion()
     av->prec = NULL;
     av->suiv = NULL;
     av->id = rand() % 10000;
-    av->nb_passagers = (rand() % 300) + 1; 
-    int cat= rand() % 3;
+    av->nb_passagers = (rand() % 300) + 1;
+    int cat = rand() % 3;
     int nom = rand() % 7;
-    for (int i = 0; i < 7; i++) {  // Pareil qu'un switch mais en moins long
-        if (nom == i) {
+    for (int i = 0; i < 7; i++)
+    { // Pareil qu'un switch mais en moins long
+        if (nom == i)
+        {
             strcpy(nom_avion, nom_avion_to_string(i));
             break;
         }
@@ -34,16 +39,15 @@ avion* creer_avion()
         av->cat_avion = LEGER;
         break;
     }
-
-    av->etat = VOL;
-    printf("______________________________\n");
-    printf("|Vous avez ajouter un avion\n");
-    printf("|Son nom est %s\n", nom_avion);
-    printf("|Son ID est %d\n", av->id);
-    printf("|Sa catégorie est %s\n", categorie_to_string(av->cat_avion));
-    printf("|Son état est %s\n", etat_to_string(av->etat));
-    printf("|Le nombre de passager est %d\n", av->nb_passagers);
-    printf("______________________________\n");
+    av->etat = SOL;
+    printf("----------------------------\n");
+    printf("Vous avez ajouté un avion !\n");
+    printf("Son nom est : \x1b[36m%s\x1b[0m\n", av->nom);
+    printf("Son ID est : \x1b[36m%d\x1b[0m\n", av->id);
+    printf("Sa catégorie est : \x1b[36m%s\x1b[0m\n", categorie_to_string(av->cat_avion));
+    printf("Son état est : \x1b[36m%s\x1b[0m\n", etat_to_string(av->etat));
+    printf("Il y a \x1b[36m%d\x1b[0m passagers.\n", av->nb_passagers);
+    printf("----------------------------\n");
     return av;
 }
 
@@ -75,7 +79,7 @@ const char *categorie_to_string(Categorie_avion c)
     }
 }
 
-const char* nom_avion_to_string(Nom_Avion n)
+const char *nom_avion_to_string(Nom_Avion n)
 {
     switch (n)
     {

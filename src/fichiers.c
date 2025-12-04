@@ -1,4 +1,5 @@
 #include "../include/fichiers.h"
+// #include <stdbool.h>
 
 int sauvegarde_fichier_avion(Liste_Avion liste, FILE* fichier){
     avion* temp=liste.premier;

@@ -29,17 +29,23 @@ int main(void) {
 
 Prototypes :
 ```c
-avion creer_avion();
-int sauvegarde_fichier_avion(avion* liste);
-avion* chargement_fichier_avion(avion* liste);
-int sauvegarde_fichier_piste(avion* liste, char nom_fichier);
-avion* chargement_fichier_piste(avion* liste, char nom_fichier);
+avion creer_avion(); //uiiiiiiiiiiiiiiiiiii
+int sauvegarde_fichier_avion(avion* liste); //nionnnnnnnnnnn
+avion* chargement_fichier_avion(avion* liste); //nionnnnnnnnnn
+int sauvegarde_fichier_piste(avion* liste, char nom_fichier); //uiiiiiiiiiiiiiiiiiii
+avion* chargement_fichier_piste(avion* liste, char nom_fichier); //uiiiiiiiiiiiiiiii
 void affiche_liste_parking(parking park);
 void affiche_liste_piste(piste pist);
 void affiche_liste_ciel(ciel c);
-avion* creer_liste_avion();
-avion* changement_liste (avion* liste_depart, avion* liste_arrivee);
+avion* creer_liste_avion(); //uiiiiiiiiiiiiiiiiiiiii
+avion* changement_liste (avion* liste_depart, avion* liste_arrivee); //nionnnnnnnnnn
 avion* suprr_debut(avion* liste); // normalement comportement file
+avion* ajout_fin(avion* liste); //nion
+piste creer_piste(); //uiiiiiiiiiiii
+parking creer_parking(); //uiiiiiiii
+ciel creer_ciel(); //uiiiiiiiiiiiiii
+int compte_taille_liste(avion* liste);//à verifier
+```
 avion* ajout_fin(avion* liste);
 piste creer_piste();
 parking creer_parking();
