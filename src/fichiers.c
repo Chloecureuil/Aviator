@@ -20,8 +20,7 @@ Liste_Avion chargement_fichier_avion(FILE* fichier){ //problème ici
     int categorie;
     while(fgetc(fichier)>0){
         fseek(fichier,-1,SEEK_CUR);
-        int caract=fgetc(fichier);
-        if(caract!=80){
+        if(fgetc(fichier)!=80){
             fseek(fichier,-1,SEEK_CUR);
             avion* nv_avion=malloc(sizeof(avion));
             fscanf(fichier,"%s , id: %d categorie: %d etat:%d passagers:%d ;\n",nv_avion->nom, &nv_avion->id, &categorie, &etat, &nv_avion->nb_passagers);
@@ -41,7 +40,6 @@ Liste_Avion chargement_fichier_avion(FILE* fichier){ //problème ici
 
 int sauvegarde_fichier_piste(piste* tab_piste[3]){
     FILE* fichier=fopen("./txt/pistes.txt", "w");
-    // printf("sauv piste\n");
     if (fichier!=NULL){
         for(int i=0; i!=3; i++){
             int categ=(int)tab_piste[i]->cat_piste;
@@ -72,15 +70,16 @@ void chargement_fichier_piste(piste* tab_piste[3]){
         int occup;
         while(fgetc(fichier)>0){
             fseek(fichier,-1,SEEK_CUR);
-            if(fgetc(fichier)==80){
+            for(int j=0; j!=3; j++){
+            //if(fgetc(fichier)==80){
                 fseek(fichier,-1,SEEK_CUR);
                 fscanf(fichier,"Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", &tab_piste[i]->id, &tab_piste[i]->longueur, &tab_piste[i]->limite, &categorie, &occup);
                 tab_piste[i]->cat_piste=categorie;
                 tab_piste[i]->est_occupee=(bool)occup;
                 tab_piste[i]->liste_piste=creer_liste_avion();
                 tab_piste[i]->liste_piste=chargement_fichier_avion(fichier);
+                printf("i:%d\n", i);
                 i++;
-                //debug_afficher_liste_avion(tab_piste[i]->liste_piste);
             }
         }  
     }
@@ -139,7 +138,19 @@ void chargement_fichier_parking(parking* parking_avions){
     fclose(fichier);
 }
 
-int sauvergarde(piste* tab[3], parking* parking_av, ciel* ciel_av){
+
+// UNSED je la laisse si un jour on en a besoin
+/*
+void chargement_fichier_id(int* id_compte){
+    FILE *fichier = fopen("./txt/parking.txt", "r");
+    if (fichier != NULL) {
+        fscanf(fichier, "id: %d\n", id_compte);
+        fclose(fichier);
+    }
+}
+*/
+
+int sauvegarde(piste* tab[3], parking* parking_av, ciel* ciel_av){
     if(sauvegarde_fichier_parking(parking_av)==-1 || sauvegarde_fichier_ciel(ciel_av)==-1 || sauvegarde_fichier_piste(tab)==-1){
         printf("erreur");
         return -1;

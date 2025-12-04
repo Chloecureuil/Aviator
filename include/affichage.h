@@ -4,6 +4,7 @@
 #include "pistes.h"
 
 void affichage_principale();
+void affichage_principal();
 void affiche_date_heure();
 void affichage_petite_piste(piste* liste_piste);
 void affichage_moyenne_piste(piste* liste_piste);

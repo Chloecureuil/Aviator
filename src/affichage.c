@@ -49,7 +49,7 @@ void affichage_principale(){
     printf("------------------------------------------------------\n");
     affichage_liste_avions(liste_avions);
     printf("------------------------------------------------------\n");
-    printf("SYSTEME AUTOMATISE : Mise a jour toutes les 5 secondes\n");
+    printf("SYSTEME AUTOMATISE : Mise à jour toutes les 2 secondes\n");
     printf("======================================================\n");
 }
 

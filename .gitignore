@@ -1,4 +1,7 @@
 .vscode/
+# fichiers textes
+*.txt
+
 # Prerequisites
 *.d
 

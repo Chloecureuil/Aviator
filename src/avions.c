@@ -2,46 +2,43 @@
 #include <stdio.h>
 #include <string.h>
 #include "../include/avions.h"
+#include "../include/fichiers.h"
 #include <assert.h>
 
 // #include <locale.h>
 // #include <windows.h>
 
-
-avion* creer_avion()
+avion *creer_avion()
 {
     avion *av = malloc(sizeof(avion));
     assert(av != NULL);
-    int cat = -1;
     char nom_avion[50];
     av->prec = NULL;
     av->suiv = NULL;
-    printf("Vous souhaitez saisir un nouvel avion\n");
-    printf("Nom de l'avion : ");
-    scanf("%s", nom_avion);
-    strcpy(av->nom, nom_avion);
-    printf("Id de l'avion : ");
-    scanf("%d", &av->id);
-    printf("Nombre de passagers possibles : ");
-    scanf("%d", &av->nb_passagers);
-    do
-    {
-        printf("Catégorie de l'avion ? (1) Ligne (2) Affaire (3) Léger : ");
-        scanf("%d", &cat);
-        switch (cat)
+    av->id = rand() % 10000;
+    av->nb_passagers = (rand() % 300) + 1;
+    int cat = rand() % 3;
+    int nom = rand() % 7;
+    for (int i = 0; i < 7; i++)
+    { // Pareil qu'un switch mais en moins long
+        if (nom == i)
         {
-        case 1:
-            av->cat_avion = LIGNE;
-            break;
-        case 2:
-            av->cat_avion = AFFAIRE;
-            break;
-        case 3:
-            av->cat_avion = LEGER;
+            strcpy(nom_avion, nom_avion_to_string(i));
             break;
         }
-
-    } while (cat != 1 && cat != 2 && cat != 3);
+    }
+    switch (cat)
+    {
+    case 0:
+        av->cat_avion = LIGNE;
+        break;
+    case 1:
+        av->cat_avion = AFFAIRE;
+        break;
+    case 2:
+        av->cat_avion = LEGER;
+        break;
+    }
     av->etat = SOL;
     printf("----------------------------\n");
     printf("Vous avez ajouté un avion !\n");
@@ -77,6 +74,29 @@ const char *categorie_to_string(Categorie_avion c)
         return "Affaire";
     case LEGER:
         return "Léger";
+    default:
+        return "Inconnu";
+    }
+}
+
+const char *nom_avion_to_string(Nom_Avion n)
+{
+    switch (n)
+    {
+    case BOEING:
+        return "Boeing";
+    case AIRBUS:
+        return "Airbus";
+    case CESSNA:
+        return "Cessna";
+    case DASSAULT:
+        return "Dassault";
+    case FALCON:
+        return "Falcon";
+    case EMBRAER:
+        return "Embraer";
+    case DIAMOND:
+        return "Diamond";
     default:
         return "Inconnu";
     }
