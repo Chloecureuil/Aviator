@@ -12,6 +12,24 @@ Liste_Avion creer_liste_avion()
     return (Liste_Avion){0};
 }
 
+Liste_Avion free_liste(Liste_Avion liste)
+{
+    while (liste.premier != NULL)
+    {
+        liste = suppr_total_debut(liste);
+    }
+    return liste;
+}
+
+Liste_Avion free_toute_listes(piste *tab[3], parking *parking_av, ciel *ciel_av)
+{
+    free_liste(tab[0]->liste_piste);
+    free_liste(tab[1]->liste_piste);
+    free_liste(tab[2]->liste_piste);
+    free_liste(parking_av->liste_parking);
+    free_liste(ciel_av->liste_ciel);
+}
+
 void debug_afficher_liste_avion(Liste_Avion liste)
 {
     avion *temp = liste.premier;
@@ -65,17 +83,24 @@ Liste_Avion suppr_total_debut(Liste_Avion liste)
     {
         return liste;
     }
-    avion *tmp = liste.premier;
-    liste.premier = liste.premier->suiv;
-    if (liste.premier != NULL)
+    //avion *tmp = liste.premier;
+    //liste.premier = liste.premier->suiv;
+    while (liste.premier!=NULL)
+    {
+        avion* a=liste.premier;
+        liste=suprr_debut(liste);
+        free(a);
+    }
+    
+    /*if (liste.premier != NULL)
     {
         liste.premier->prec = NULL;
     }
     else
     {
         liste.dernier = NULL;
-    }
-    free(tmp);
+    }*/
+    //free(tmp);
     liste.nb_elements--;
     return liste;
 }
