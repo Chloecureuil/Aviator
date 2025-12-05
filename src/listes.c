@@ -14,20 +14,29 @@ Liste_Avion creer_liste_avion()
 
 Liste_Avion free_liste(Liste_Avion liste)
 {
-    while (liste.premier != NULL)
+    while(liste.premier!=NULL){
+        avion* temp = liste.premier;
+        liste=suprr_debut(liste);
+        free(temp);
+    }
+    return liste;
+    /*while (liste.premier != NULL)
     {
         liste = suppr_total_debut(liste);
     }
-    return liste;
+    return liste;*/
 }
 
 Liste_Avion free_toute_listes(piste *tab[3], parking *parking_av, ciel *ciel_av)
 {
-    free_liste(tab[0]->liste_piste);
-    free_liste(tab[1]->liste_piste);
-    free_liste(tab[2]->liste_piste);
-    free_liste(parking_av->liste_parking);
-    free_liste(ciel_av->liste_ciel);
+    for(int i=0; i!=3; i++){
+        tab[i]->liste_piste=free_liste(tab[i]->liste_piste);
+        free(tab[i]);
+    }
+    parking_av->liste_parking=free_liste(parking_av->liste_parking);
+    free(parking_av);
+    ciel_av->liste_ciel=free_liste(ciel_av->liste_ciel);
+    free(ciel_av);
 }
 
 void debug_afficher_liste_avion(Liste_Avion liste)

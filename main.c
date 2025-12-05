@@ -123,20 +123,8 @@ int main()
         sleep(1);
         printf("A bientôt cher aviateur !\n");
         sauvegarde(tab, parking_av, ciel_av);
-        printf("\n--- AVANT FREE ---\n");
-        printf("ciel_av pointer   = %p\n", (void *)ciel_av);
-        printf("parking_av pointer= %p\n", (void *)parking_av);
-        printf("tab[0] pointer    = %p\n", (void *)tab[0]);
-        printf("tab[1] pointer    = %p\n", (void *)tab[1]);
-        printf("tab[2] pointer    = %p\n", (void *)tab[2]);
-        free_toute_listes(tab, parking_av, ciel_av);
 
-        printf("\n--- APRES FREE ---\n");
-        //printf("ciel_av pointer   = %p\n", ciel_av->liste_ciel);
-        printf("parking_av pointer= %p\n", (void *)parking_av);
-        printf("tab[0] pointer    = %p\n", (void *)tab[0]);
-        printf("tab[1] pointer    = %p\n", (void *)tab[1]);
-        printf("tab[2] pointer    = %p\n", (void *)tab[2]);
+        free_toute_listes(tab, parking_av, ciel_av);
 
         printf("\n");
         printf("                            _                         \n");
