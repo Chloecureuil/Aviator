@@ -195,6 +195,7 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
             tab[i]->est_occupee = 1;
             // Clignotement("Décolage");
             transfert_premier(liste_depart, liste_arrivee);
+            liste_arrivee->dernier->etat = VOL;
             tab[i]->est_occupee = 0;
         }
 
@@ -205,6 +206,7 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
             // Clignotement("Atterissage");
             tab[i]->est_occupee = 1;
             transfert_premier(liste_depart, &pk->liste_parking);
+            liste_arrivee->dernier->etat = SOL;
             tab[i]->est_occupee = 0;
             if (liste_arrivee->nb_elements == pk->limite)
             {
@@ -212,8 +214,8 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
                 transfert_premier(&pk->liste_parking, &aiguillage(pk->liste_parking, tab)->liste_piste);
             }
         }
-
-        else{
+        else
+        {
             printf("Erreur\n");
         }
     }
