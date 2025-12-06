@@ -14,9 +14,10 @@ Liste_Avion creer_liste_avion()
 
 Liste_Avion free_liste(Liste_Avion liste)
 {
-    while(liste.premier!=NULL){
-        avion* temp = liste.premier;
-        liste=suprr_debut(liste);
+    while (liste.premier != NULL)
+    {
+        avion *temp = liste.premier;
+        liste = suprr_debut(liste);
         free(temp);
     }
     return liste;
@@ -29,13 +30,14 @@ Liste_Avion free_liste(Liste_Avion liste)
 
 Liste_Avion free_toute_listes(piste *tab[3], parking *parking_av, ciel *ciel_av)
 {
-    for(int i=0; i!=3; i++){
-        tab[i]->liste_piste=free_liste(tab[i]->liste_piste);
+    for (int i = 0; i != 3; i++)
+    {
+        tab[i]->liste_piste = free_liste(tab[i]->liste_piste);
         free(tab[i]);
     }
-    parking_av->liste_parking=free_liste(parking_av->liste_parking);
+    parking_av->liste_parking = free_liste(parking_av->liste_parking);
     free(parking_av);
-    ciel_av->liste_ciel=free_liste(ciel_av->liste_ciel);
+    ciel_av->liste_ciel = free_liste(ciel_av->liste_ciel);
     free(ciel_av);
 }
 
@@ -92,15 +94,15 @@ Liste_Avion suppr_total_debut(Liste_Avion liste)
     {
         return liste;
     }
-    //avion *tmp = liste.premier;
-    //liste.premier = liste.premier->suiv;
-    while (liste.premier!=NULL)
+    // avion *tmp = liste.premier;
+    // liste.premier = liste.premier->suiv;
+    while (liste.premier != NULL)
     {
-        avion* a=liste.premier;
-        liste=suprr_debut(liste);
+        avion *a = liste.premier;
+        liste = suprr_debut(liste);
         free(a);
     }
-    
+
     /*if (liste.premier != NULL)
     {
         liste.premier->prec = NULL;
@@ -109,7 +111,7 @@ Liste_Avion suppr_total_debut(Liste_Avion liste)
     {
         liste.dernier = NULL;
     }*/
-    //free(tmp);
+    // free(tmp);
     liste.nb_elements--;
     return liste;
 }
@@ -204,6 +206,15 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
             tab[i]->est_occupee = 1;
             transfert_premier(liste_depart, &pk->liste_parking);
             tab[i]->est_occupee = 0;
+            if (liste_arrivee->nb_elements == pk->limite)
+            {
+                // Clignotement("Parking->piste");
+                transfert_premier(&pk->liste_parking, &aiguillage(pk->liste_parking, tab)->liste_piste);
+            }
+        }
+
+        else{
+            printf("Erreur\n");
         }
     }
     return;
