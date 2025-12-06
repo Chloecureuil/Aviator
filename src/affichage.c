@@ -158,7 +158,7 @@ void affichage_liste_avions(Liste_Avion liste_avions){
             while(tmp.premier != NULL){
                 printf("\n");
                 printf("\x1b[1m|\x1b[0m");
-                // Condition pour changer la couleur de l'avion en fonction de son état=
+               // Condition pour changer la couleur de l'avion en fonction de son état=
                 printf(" %5s ", liste_avions.premier->nom);
                 printf("\x1b[1m|\x1b[0m");
                 tmp.premier = tmp.premier->suiv;

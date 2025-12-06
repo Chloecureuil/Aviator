@@ -40,6 +40,8 @@ typedef struct Ciel
 
 void debug_afficher_liste_avion(Liste_Avion liste);
 Liste_Avion creer_liste_avion();
+Liste_Avion free_toute_listes(piste* tab[3], parking* parking_av, ciel* ciel_av);
+Liste_Avion free_liste(Liste_Avion liste);
 void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, piste **tab, ciel *c, parking *pk);
 void Clignotement(char *texte);
 void transfert_premier(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee);

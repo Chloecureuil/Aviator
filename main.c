@@ -80,20 +80,6 @@ int main()
   // Chargement des données sauvegardées
   chargement(tab, parking_av, ciel_av);
 
-  printf("\nCiel:\n");
-  debug_afficher_liste_avion(ciel_av->liste_ciel);
-  printf("\nParking:\n");
-  debug_afficher_liste_avion(parking_av->liste_parking);
-  printf("\n");
-
-  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
-  debug_afficher_liste_avion(tab[0]->liste_piste);
-  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
-  debug_afficher_liste_avion(tab[1]->liste_piste);
-  printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
-  debug_afficher_liste_avion(tab[2]->liste_piste);
-  printf("\n");
-
   //   debug_afficher_liste_avion(aiguillage(ciel_av->liste_ciel,tab)->liste_piste);
 
   //  changement_liste(&ciel_av->liste_ciel, &tab[1]->liste_piste, tab, ciel_av, parking_av);
@@ -120,22 +106,9 @@ int main()
   {
     // CODE AUTOMATISÉ
     affichage_principal(ciel_av, parking_av, tab);
-    printf("\nCiel:\n");
-    debug_afficher_liste_avion(ciel_av->liste_ciel);
-    printf("\nParking:\n");
-    debug_afficher_liste_avion(parking_av->liste_parking);
-    printf("\n");
-
-    printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[0]->id, tab[0]->longueur, tab[0]->limite, tab[0]->cat_piste, tab[0]->est_occupee);
-    debug_afficher_liste_avion(tab[0]->liste_piste);
-    printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[1]->id, tab[1]->longueur, tab[1]->limite, tab[1]->cat_piste, tab[1]->est_occupee);
-    debug_afficher_liste_avion(tab[1]->liste_piste);
-    printf("Piste: id: %d , longueur: %f , limite: %d, categorie: %d, occuper:%d \n", tab[2]->id, tab[2]->longueur, tab[2]->limite, tab[2]->cat_piste, tab[2]->est_occupee);
-    debug_afficher_liste_avion(tab[2]->liste_piste);
-    printf("\n");
     printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
     sleep(2);
-    // system("clear");
+    system("clear");
 
     usleep(100000); // simulation d’un travail (100ms)
     // Vérifie si une touche a été pressée
@@ -150,6 +123,10 @@ int main()
         sleep(1);
         printf("A bientôt cher aviateur !\n");
         sauvegarde(tab, parking_av, ciel_av);
+
+        free_toute_listes(tab, parking_av, ciel_av);
+
+        printf("\n");
         printf("                            _                         \n");
         printf("              (`  ).                   _           \n");
         printf("             (     ).              .:(`  )`.       \n");
