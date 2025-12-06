@@ -11,5 +11,8 @@ void affichage_grande_piste(piste* tab[]);
 void affiche_liste_parking(parking* park);
 void affiche_liste_ciel(ciel* ciel);
 void affichage_liste_avions(Liste_Avion liste_avions);
+void affichage_boom();
+void affichage_decollage_atterrisage();
+
 
 #endif // AFFICHAGE_H

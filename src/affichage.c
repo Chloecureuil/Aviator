@@ -205,3 +205,8 @@ void affichage_boom(){
     printf(" _____.,-#%&$@%#&#~,._____\n");
     sleep(3);
 }
+
+
+void affichage_decollage_atterrisage(){
+    
+}
