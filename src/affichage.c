@@ -6,8 +6,9 @@
 #include "../include/verifs.h"
 #include <time.h>
 
-void affichage_principal(ciel* ciel_av, parking* parking_av, piste *tab[3]){
-    //TODO AJOUT AUTO DES AVIONS DANS LES LISTES APPROPRIEES ET LES PISTES
+void affichage_principal(ciel *ciel_av, parking *parking_av, piste *tab[3])
+{
+    // TODO AJOUT AUTO DES AVIONS DANS LES LISTES APPROPRIEES ET LES PISTES
 
     printf("======================================================\n");
     printf("\x1b[36mAEROPORT INTERNATIONAL DE TOULON - MONITORING\x1b[0m\n");
@@ -24,13 +25,14 @@ void affichage_principal(ciel* ciel_av, parking* parking_av, piste *tab[3]){
     printf("------------------------------------------------------\n");
     affiche_liste_ciel(ciel_av);
     printf("------------------------------------------------------\n");
-    //affichage_liste_avions(liste_avions);
+    // affichage_liste_avions(liste_avions);
     printf("------------------------------------------------------\n");
     printf("SYSTEME AUTOMATISE : Mise à jour toutes les 2 secondes\n");
     printf("======================================================\n");
 }
 
-void affiche_date_heure(){
+void affiche_date_heure()
+{
     time_t maintenant;
     struct tm *infoTemps;
     char buffer[80];
@@ -47,13 +49,16 @@ void affiche_date_heure(){
     printf("%s\n", buffer);
 }
 
-void affichage_petite_piste(piste* tab[]){ //en attendant de faire les pistes
+void affichage_petite_piste(piste *tab[])
+{ // en attendant de faire les pistes
     printf("\x1b[4m Petite piste \x1b[0m\n\n");
     printf("FILE DECOLLAGE :\n");
-    Liste_Avion tmp= tab[0]->liste_piste;
+    Liste_Avion tmp = tab[0]->liste_piste;
     int taille = compte_taille(tab[0]->liste_piste);
-    for(int j=0; j<taille; j++){
-        while(tmp.premier != NULL){
+    for (int j = 0; j < taille; j++)
+    {
+        while (tmp.premier != NULL)
+        {
             printf("\n");
             printf("\x1b[1m|\x1b[0m");
             // Condition pour changer la couleur de l'avion en fonction de son état=
@@ -63,16 +68,19 @@ void affichage_petite_piste(piste* tab[]){ //en attendant de faire les pistes
         }
     }
     printf("\n");
-    printf("Etat de la piste : LIBRE\n"); //Etat occupé ou libre de la piste
+    printf("Etat de la piste : LIBRE\n"); // Etat occupé ou libre de la piste
 }
 
-void affichage_moyenne_piste(piste* tab[]){ //en attendant de faire les pistes
+void affichage_moyenne_piste(piste *tab[])
+{ // en attendant de faire les pistes
     printf("\x1b[4m Moyenne piste \x1b[0m\n\n");
     printf("FILE DECOLLAGE :\n");
-    Liste_Avion tmp= tab[1]->liste_piste;
+    Liste_Avion tmp = tab[1]->liste_piste;
     int taille = compte_taille(tab[1]->liste_piste);
-    for(int j=0; j<taille; j++){
-        while(tmp.premier != NULL){
+    for (int j = 0; j < taille; j++)
+    {
+        while (tmp.premier != NULL)
+        {
             printf("\n");
             printf("\x1b[1m|\x1b[0m");
             // Condition pour changer la couleur de l'avion en fonction de son état=
@@ -82,16 +90,19 @@ void affichage_moyenne_piste(piste* tab[]){ //en attendant de faire les pistes
         }
     }
     printf("\n");
-    printf("Etat de la piste : LIBRE\n"); //Etat occupé ou libre de la piste
+    printf("Etat de la piste : LIBRE\n"); // Etat occupé ou libre de la piste
 }
 
-void affichage_grande_piste(piste* tab[]){ //en attendant de faire les pistes
+void affichage_grande_piste(piste *tab[])
+{ // en attendant de faire les pistes
     printf("\x1b[4m Grande piste \x1b[0m\n\n");
     printf("FILE DECOLLAGE :\n");
-    Liste_Avion tmp= tab[2]->liste_piste;
+    Liste_Avion tmp = tab[2]->liste_piste;
     int taille = compte_taille(tab[2]->liste_piste);
-    for(int j=0; j<taille; j++){
-        while(tmp.premier != NULL){
+    for (int j = 0; j < taille; j++)
+    {
+        while (tmp.premier != NULL)
+        {
             printf("\n");
             printf("\x1b[1m|\x1b[0m");
             // Condition pour changer la couleur de l'avion en fonction de son état=
@@ -101,15 +112,18 @@ void affichage_grande_piste(piste* tab[]){ //en attendant de faire les pistes
         }
     }
     printf("\n\n");
-    printf("Etat de la piste : LIBRE\n"); //Etat occupé ou libre de la piste
+    printf("Etat de la piste : LIBRE\n"); // Etat occupé ou libre de la piste
 }
 
-void affiche_liste_parking(parking* park){
+void affiche_liste_parking(parking *park)
+{
     printf("\x1b[4m AVIONS AU PARKING \x1b[0m\n\n");
-    Liste_Avion tmp= park->liste_parking;
+    Liste_Avion tmp = park->liste_parking;
     int taille = compte_taille(park->liste_parking);
-    for(int j=0; j<taille; j++){
-        while(tmp.premier != NULL){
+    for (int j = 0; j < taille; j++)
+    {
+        while (tmp.premier != NULL)
+        {
             printf("\n");
             printf("\x1b[1m|\x1b[0m");
             // Condition pour changer la couleur de l'avion en fonction de son état=
@@ -121,12 +135,15 @@ void affiche_liste_parking(parking* park){
     printf("\n");
 }
 
-void affiche_liste_ciel(ciel* ciel){
+void affiche_liste_ciel(ciel *ciel)
+{
     printf("\x1b[4m AVIONS AU CIEL \x1b[0m\n\n");
-    Liste_Avion tmp= ciel->liste_ciel;
+    Liste_Avion tmp = ciel->liste_ciel;
     int taille = compte_taille(ciel->liste_ciel);
-    for(int j=0; j<taille; j++){
-        while(tmp.premier != NULL){
+    for (int j = 0; j < taille; j++)
+    {
+        while (tmp.premier != NULL)
+        {
             printf("\n");
             printf("\x1b[1m|\x1b[0m");
             // Condition pour changer la couleur de l'avion en fonction de son état=
@@ -138,27 +155,32 @@ void affiche_liste_ciel(ciel* ciel){
     printf("\n");
 }
 
-void affichage_liste_avions(Liste_Avion liste_avions){
+void affichage_liste_avions(Liste_Avion liste_avions)
+{
     int compteur = 0;
-    for(int i=0; i<3; i++){ //Pour chaque piste
-        switch(i){
-            case 0:
-                printf("\x1b[4mPetite piste :\x1b[0m\n\n");
-                break;
-            case 1:
-                printf("\x1b[4mMoyenne piste :\x1b[0m\n\n");
-                break;
-            case 2:
-                printf("\x1b[4mGrande piste :\x1b[0m\n\n");
-                break;
+    for (int i = 0; i < 3; i++)
+    { // Pour chaque piste
+        switch (i)
+        {
+        case 0:
+            printf("\x1b[4mPetite piste :\x1b[0m\n\n");
+            break;
+        case 1:
+            printf("\x1b[4mMoyenne piste :\x1b[0m\n\n");
+            break;
+        case 2:
+            printf("\x1b[4mGrande piste :\x1b[0m\n\n");
+            break;
         }
-        Liste_Avion tmp= liste_avions;
+        Liste_Avion tmp = liste_avions;
         int taille = compte_taille(liste_avions);
-        for(int j=0; j<taille; j++){
-            while(tmp.premier != NULL){
+        for (int j = 0; j < taille; j++)
+        {
+            while (tmp.premier != NULL)
+            {
                 printf("\n");
                 printf("\x1b[1m|\x1b[0m");
-               // Condition pour changer la couleur de l'avion en fonction de son état=
+                // Condition pour changer la couleur de l'avion en fonction de son état=
                 printf(" %5s ", liste_avions.premier->nom);
                 printf("\x1b[1m|\x1b[0m");
                 tmp.premier = tmp.premier->suiv;
@@ -166,4 +188,19 @@ void affichage_liste_avions(Liste_Avion liste_avions){
         }
         printf("\n\n");
     }
+}
+
+void affichage_boom(){
+    printf("\n");
+    printf("     _.-^^---....,,--       \n");
+    printf(" _--                  --_  \n");
+    printf("<                        >)\n");
+    printf("|                         | \n");
+    printf(" \._                   _./  \n");
+    printf("    ` ` `--. . , ; .--'''       \n");
+    printf("          | |   |             \n");
+    printf("       .-=||  | |=-.   \n");
+    printf("       `-=#$%&%$#=-'   \n");
+    printf("          | ;  :|     \n");
+    printf(" _____.,-#%&$@%#&#~,._____\n");
 }
