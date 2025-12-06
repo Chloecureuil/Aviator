@@ -29,6 +29,7 @@ Liste_Avion chargement_fichier_avion(FILE* fichier){ //problème ici
             nv_avion->cat_avion=(Categorie_avion)categorie;
             nv_avion->etat=(Etat)etat;
             nv_liste=ajout_fin(nv_liste,nv_avion);
+            nv_liste.nb_elements++;
             //printf("%s: id: %d categorie: %d etat:%d passagers:%d ;\n",nv_avion->nom, nv_avion->id, nv_avion->cat_avion, nv_avion->etat, nv_avion->nb_passagers);
         }
         else{
