@@ -78,7 +78,7 @@ void chargement_fichier_piste(piste* tab_piste[3]){
                 tab_piste[i]->est_occupee=(bool)occup;
                 tab_piste[i]->liste_piste=creer_liste_avion();
                 tab_piste[i]->liste_piste=chargement_fichier_avion(fichier);
-                printf("i:%d\n", i);
+                // printf("i:%d\n", i);
                 i++;
             }
         }  

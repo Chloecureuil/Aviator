@@ -42,6 +42,8 @@ int kbhit()
 }
 
 int main()
+
+// Affichage du message de bienvenue
 {
   system("clear");
   printf("Bienvenue dans Aviator - Système de gestion d'aéroport automatisé\n");
@@ -56,7 +58,9 @@ int main()
   sleep(3);
   system("clear");
 
-  // CODE NON AUTOMATISÉ
+  // --- CODE NON AUTOMATISÉ ---
+
+  // Création de l'aéroport
   piste *tab[3];
   tab[0] = NULL;
   tab[1] = NULL;
@@ -64,21 +68,24 @@ int main()
   parking *parking_av = NULL;
   ciel *ciel_av = NULL;
 
-  // avion* avion1 = creer_avion();
-  // avion* avion2 = creer_avion();
-  // avion* avion3 = creer_avion();
-
   // Création des pistes
   for (int i = 0; i != 3; i++)
   {
     tab[i] = creer_piste(i);
   }
+
   // Création du parking
   parking_av = creer_parking();
+
   // Création du ciel
   ciel_av = creer_ciel();
+
   // Chargement des données sauvegardées
   chargement(tab, parking_av, ciel_av);
+
+  // avion* avion1 = creer_avion();
+  // avion* avion2 = creer_avion();
+  // avion* avion3 = creer_avion();
 
   //   debug_afficher_liste_avion(aiguillage(ciel_av->liste_ciel,tab)->liste_piste);
 
@@ -104,11 +111,22 @@ int main()
 
   while (1)
   {
-    // CODE AUTOMATISÉ
-    affichage_principal(ciel_av, parking_av, tab);
+    // --- CODE AUTOMATISÉ ---
+    // affichage_principal(ciel_av, parking_av, tab);
+
+    avion* nouvel_avion = creer_avion();
+    parking_av->liste_parking = ajout_fin(parking_av->liste_parking, nouvel_avion); // Nouvel avion dans le parking
+    sleep(1);
+
+    // changement_liste(&parking_av->liste_parking, &aiguillage(parking_av->liste_parking, tab)->liste_piste, tab, ciel_av, parking_av);
+    // Clignotement("Décollage");
+    // sleep(1);
+    // changement_liste(&aiguillage(ciel_av->liste_ciel, tab)->liste_piste, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
+    changement_liste(&parking_av->liste_parking, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
+
     printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
     sleep(2);
-    system("clear");
+    // system("clear");
 
     usleep(100000); // simulation d’un travail (100ms)
     // Vérifie si une touche a été pressée

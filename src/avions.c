@@ -16,14 +16,15 @@ avion *creer_avion()
     av->prec = NULL;
     av->suiv = NULL;
     av->id = rand() % 10000;
-    av->nb_passagers = (rand() % 300) + 1;
     int cat = rand() % 3;
     int nom = rand() % 7;
+    int passagers = 0;
     for (int i = 0; i < 7; i++)
     { // Pareil qu'un switch mais en moins long
         if (nom == i)
         {
             strcpy(nom_avion, nom_avion_to_string(i));
+            strcpy(av->nom, nom_avion);
             break;
         }
     }
@@ -39,6 +40,18 @@ avion *creer_avion()
         av->cat_avion = LEGER;
         break;
     }
+    switch(cat){
+        case 0: // LIGNE
+            passagers = (rand() % 300) + 100;
+            break;
+        case 1: // AFFAIRE
+            passagers = (rand() % 100) + 20;
+            break;
+        case 2: // LEGER
+            passagers = (rand() % 10) + 1;
+            break;
+    }
+    av->nb_passagers = passagers;
     av->etat = SOL;
     printf("----------------------------\n");
     printf("Vous avez ajouté un avion !\n");

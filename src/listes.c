@@ -211,7 +211,6 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
 
 piste *aiguillage(Liste_Avion avion, piste *tab[3])
 { // part du principe qu'il y a au mmoins 1 piste.
-    printf("test");
     if (avion.premier == NULL)
     {
         return NULL;
