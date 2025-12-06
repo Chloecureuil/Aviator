@@ -96,15 +96,23 @@ int main()
   while (1)
   {
     // --- CODE AUTOMATISÉ ---
-    // affichage_principal(ciel_av, parking_av, tab);
     printf("nb elems ciel: %d", ciel_av->liste_ciel.nb_elements);
-    //essai atterrisage
 
+    //Atterrisage 
+    changement_liste(&ciel_av->liste_ciel, &aiguillage(ciel_av->liste_ciel, tab)->liste_piste, tab, ciel_av, parking_av);
+
+    //Decollage
+    changement_liste(&piste_plus_occupée(tab)->liste_piste, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
+
+    //Un avion du parking va ds une piste
+    changement_liste(&parking_av->liste_parking, &aiguillage(parking_av->liste_parking, tab)->liste_piste, tab, ciel_av, parking_av);
+
+    affichage_principal(ciel_av, parking_av, tab);
     // changement_liste(&parking_av->liste_parking, &aiguillage(parking_av->liste_parking, tab)->liste_piste, tab, ciel_av, parking_av);
     // Clignotement("Décollage");
     // sleep(1);
     // changement_liste(&aiguillage(ciel_av->liste_ciel, tab)->liste_piste, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
-    changement_liste(&parking_av->liste_parking, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
+    //changement_liste(&parking_av->liste_parking, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
 
     printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
     sleep(2);
