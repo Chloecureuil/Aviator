@@ -1,1 +1,7 @@
 Limite : 20 
+Falcon , id: 27 categorie: 2 etat:1 passagers:4 ;
+Airbus , id: 3926 categorie: 0 etat:1 passagers:272 ;
+Boeing , id: 5736 categorie: 2 etat:1 passagers:8 ;
+Cessna , id: 8335 categorie: 1 etat:1 passagers:69 ;
+Embraer , id: 6429 categorie: 2 etat:1 passagers:3 ;
+Diamond , id: 2362 categorie: 1 etat:1 passagers:79 ;

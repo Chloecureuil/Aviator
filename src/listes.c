@@ -283,7 +283,7 @@ piste *aiguillage(Liste_Avion avion, piste *tab[3])
         }
         if (trouv == false)
         {
-            printf("erreur renvoie nullligne");
+            printf("erreur renvoie null ligne");
             return NULL;
         }
     }
