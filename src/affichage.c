@@ -203,4 +203,5 @@ void affichage_boom(){
     printf("       `-=#$%&%$#=-'   \n");
     printf("          | ;  :|     \n");
     printf(" _____.,-#%&$@%#&#~,._____\n");
+    sleep(3);
 }
