@@ -106,46 +106,50 @@ int main()
   while (1)
   {
     // --- CODE AUTOMATISÉ ---
-    printf("nb elems ciel: %d\n", ciel_av->liste_ciel.nb_elements);
 
     //Atterrisage 
+    affichage_principal(ciel_av, parking_av, tab);
     changement_liste(&ciel_av->liste_ciel, &aiguillage(ciel_av->liste_ciel, tab)->liste_piste, tab, ciel_av, parking_av);
     printf("Modèle de l'avion:%s          ID:%d\n", ciel_av->liste_ciel.premier->nom, ciel_av->liste_ciel.premier->id);
-    affichage_principal(ciel_av, parking_av, tab);
     system("clear");
 
     //Decollage
+    affichage_principal(ciel_av, parking_av, tab);
     changement_liste(&piste_plus_occupée(tab)->liste_piste, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
     printf("Modèle de l'avion:%s          ID:%d\n", ciel_av->liste_ciel.premier->nom, ciel_av->liste_ciel.premier->id);
-    affichage_principal(ciel_av, parking_av, tab);
+    printf("Piste de décollage ID:%d\n", piste_plus_occupée(tab)->id);
     system("clear");
 
     //Ajout d'un avion dans le ciel avec de la chance
+    affichage_principal(ciel_av, parking_av, tab);
     if (rand()%4 == 1) {
       printf("Ajout d'avion");
       ciel_av->liste_ciel=ajout_fin(ciel_av->liste_ciel, creer_avion());
-      sleep(2);
+      sleep(3);
     }  
+    system("clear");
 
     //Crash d'avion avec de la malchance :(
     if (rand()%10 == 1 && ciel_av->liste_ciel.premier !=NULL) {
+      affichage_principal(ciel_av, parking_av, tab);
       printf("Oh non! Votre avion s'est crashé!");
       int survivants=rand() %ciel_av->liste_ciel.premier->nb_passagers;
       printf("\nNombre de victimes:%d         Nombre de survivants:%d\n", ciel_av->liste_ciel.premier->nb_passagers-survivants, survivants);
-      printf("Modèle de l'avion:%s          ID:%d\n", ciel_av->liste_ciel.premier->nom, ciel_av->liste_ciel.premier->id);
+      printf("Modèle de l'avion:%s            ID:%d\n", ciel_av->liste_ciel.premier->nom, ciel_av->liste_ciel.premier->id);
       printf("Nombre de passagers initiaux:%d\n", ciel_av->liste_ciel.premier->nb_passagers);
       avion* temp=ciel_av->liste_ciel.premier;
       ciel_av->liste_ciel=suprr_debut(ciel_av->liste_ciel);
       free(temp);
       affichage_boom();
-      sleep(2);
+      sleep(3);
+      system("clear");
     }
     //Un avion du parking va ds une piste
-    changement_liste(&parking_av->liste_parking, &aiguillage(parking_av->liste_parking, tab)->liste_piste, tab, ciel_av, parking_av);
     affichage_principal(ciel_av, parking_av, tab);
+    changement_liste(&parking_av->liste_parking, &aiguillage(parking_av->liste_parking, tab)->liste_piste, tab, ciel_av, parking_av);
 
     printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
-    sleep(2);
+    sleep(3);
     system("clear");
 
     usleep(100000); // simulation d’un travail (100ms)
@@ -163,6 +167,7 @@ int main()
         printf("A bientôt cher aviateur !\n");
         free_toute_listes(tab, parking_av, ciel_av);
 
+        // Affichage de fin
         printf("\n");
         printf("                            _                         \n");
         printf("              (`  ).                   _           \n");

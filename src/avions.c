@@ -5,9 +5,6 @@
 #include "../include/fichiers.h"
 #include <assert.h>
 
-// #include <locale.h>
-// #include <windows.h>
-
 avion *creer_avion()
 {
     avion *av = malloc(sizeof(avion));
@@ -19,10 +16,8 @@ avion *creer_avion()
     int cat = rand() % 3;
     int nom = rand() % 7;
     int passagers = 0;
-    for (int i = 0; i < 7; i++)
-    { // Pareil qu'un switch mais en moins long
-        if (nom == i)
-        {
+    for (int i = 0; i < 7; i++){ // Pareil qu'un switch mais en moins long
+        if (nom == i){
             strcpy(nom_avion, nom_avion_to_string(i));
             strcpy(av->nom, nom_avion);
             break;
