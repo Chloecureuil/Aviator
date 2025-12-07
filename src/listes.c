@@ -21,14 +21,9 @@ Liste_Avion free_liste(Liste_Avion liste)
         free(temp);
     }
     return liste;
-    /*while (liste.premier != NULL)
-    {
-        liste = suppr_total_debut(liste);
-    }
-    return liste;*/
 }
 
-Liste_Avion free_toute_listes(piste *tab[3], parking *parking_av, ciel *ciel_av)
+void free_toute_listes(piste *tab[3], parking *parking_av, ciel *ciel_av)
 {
     for (int i = 0; i != 3; i++)
     {
@@ -54,16 +49,18 @@ void debug_afficher_liste_avion(Liste_Avion liste)
 Liste_Avion ajout_fin(Liste_Avion liste, avion *a)
 {
     assert(a != NULL);
+    a->suiv=NULL;
+    a->prec=NULL;
     if (liste.dernier != NULL)
     {
         liste.dernier->suiv = a;
+        a->prec=liste.dernier;
     }
     liste.dernier = a;
     if (liste.premier == NULL)
     {
         liste.premier = a;
     }
-    a->suiv = NULL;
     liste.nb_elements++;
     return liste;
 }
@@ -94,56 +91,15 @@ Liste_Avion suppr_total_debut(Liste_Avion liste)
     {
         return liste;
     }
-    // avion *tmp = liste.premier;
-    // liste.premier = liste.premier->suiv;
     while (liste.premier != NULL)
     {
         avion *a = liste.premier;
         liste = suprr_debut(liste);
         free(a);
     }
-
-    /*if (liste.premier != NULL)
-    {
-        liste.premier->prec = NULL;
-    }
-    else
-    {
-        liste.dernier = NULL;
-    }*/
-    // free(tmp);
-    liste.nb_elements--;
+    liste.premier = liste.dernier = NULL;
     return liste;
 }
-
-// void Clignotement(char *texte)
-// {
-//     const int duree = 1.8;         // en secondes
-//     const int intervalle = 280000; // 500 ms (en microsecondes)
-
-//     int temps_ecoule = 0;
-
-//     while (temps_ecoule < duree * 1000000)
-//     {
-
-//         // Affiche le texte
-//         printf("\r%s ", texte);
-//         fflush(stdout);
-
-//         usleep(intervalle); // 0.25 sec
-//         temps_ecoule += intervalle;
-
-//         // Efface le texte
-//         printf("\r                       ");
-//         fflush(stdout);
-
-//         usleep(intervalle); // 0.25 sec
-//         temps_ecoule += intervalle;
-//     }
-
-//     printf("\r");
-//     fflush(stdout);
-// }
 
 void transfert_premier(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee)
 {
@@ -165,6 +121,8 @@ void transfert_premier(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee)
 
 void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, piste **tab, ciel *c, parking *pk)
 {
+    assert(liste_depart!=NULL);
+    assert(liste_arrivee!=NULL);
     // test pour toute les pistes
     for (int i = 0; i < 3; i++)
     {
@@ -172,17 +130,16 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
         if (liste_depart == &pk->liste_parking &&
             liste_arrivee == &tab[i]->liste_piste)
         {
-            // Clignotement("Aller à la piste");
             transfert_premier(liste_depart, liste_arrivee);
             if (liste_arrivee->nb_elements == tab[i]->limite)
             {
                 while (tab[i]->est_occupee)
                 {
-                    // Clignotement("Attente");
+                    printf("Attente\n");
                     usleep(500000);
                 }
                 tab[i]->est_occupee = 1;
-                // Clignotement("Décolage");
+                affichage_decollage_atterrisage("Décolage");
                 transfert_premier(liste_arrivee, &c->liste_ciel);
                 tab[i]->est_occupee = 0;
             }
@@ -193,7 +150,7 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
                  liste_arrivee == &c->liste_ciel)
         {
             tab[i]->est_occupee = 1;
-            // Clignotement("Décolage");
+            affichage_decollage_atterrisage("Décolage");
             transfert_premier(liste_depart, liste_arrivee);
             liste_arrivee->dernier->etat = VOL;
             tab[i]->est_occupee = 0;
@@ -203,20 +160,15 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
         else if (liste_depart == &c->liste_ciel &&
                  liste_arrivee == &tab[i]->liste_piste)
         {
-            // Clignotement("Atterissage");
             tab[i]->est_occupee = 1;
+            affichage_decollage_atterrisage("Atterisage");
             transfert_premier(liste_depart, &pk->liste_parking);
-            liste_arrivee->dernier->etat = SOL;
+            pk->liste_parking.dernier->etat = SOL;
             tab[i]->est_occupee = 0;
             if (liste_arrivee->nb_elements == pk->limite)
             {
-                // Clignotement("Parking->piste");
                 transfert_premier(&pk->liste_parking, &aiguillage(pk->liste_parking, tab)->liste_piste);
             }
-        }
-        else
-        {
-            printf("Erreur\n");
         }
     }
     return;

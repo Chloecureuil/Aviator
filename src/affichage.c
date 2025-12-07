@@ -190,7 +190,8 @@ void affichage_liste_avions(Liste_Avion liste_avions)
     }
 }
 
-void affichage_boom(){
+void affichage_boom()
+{
     printf("\n");
     printf("     _.-^^---....,,--       \n");
     printf(" _--                  --_  \n");
@@ -206,7 +207,14 @@ void affichage_boom(){
     sleep(3);
 }
 
-
-void affichage_decollage_atterrisage(){
-    
+void affichage_decollage_atterrisage(char *texte)
+{
+    printf("\n");
+    printf("                                                                    __\n");
+    printf(",----------------------------------------,                _ _      /  /\n");
+    printf("|    %s                           |............... / /___  /**/ \n", texte);
+    printf("`----------------------------------------'               /_/~~+*#####*X\n");
+    printf("                                                                /  /\n");
+    printf("                                                               /__/\n");
+    sleep(3);
 }

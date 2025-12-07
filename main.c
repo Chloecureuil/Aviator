@@ -94,10 +94,10 @@ int main()
   }
 
   printf("Avions dans le ciel insuffisant, ajout d'avions\n");
-  while(compte_taille(parking_av->liste_parking)<parking_av->limite/2){
+  while(compte_taille(ciel_av->liste_ciel)<parking_av->limite/4){
     avion* nouvel_avion = creer_avion();
     nouvel_avion->etat = VOL;
-    parking_av->liste_parking = ajout_fin(parking_av->liste_parking, nouvel_avion); // Nouvel avion dans le parking
+    ciel_av->liste_ciel = ajout_fin(ciel_av->liste_ciel, nouvel_avion); // Nouvel avion dans le parking
     sleep(1);
   }
 
@@ -106,18 +106,17 @@ int main()
   while (1)
   {
     // --- CODE AUTOMATISÉ ---
-    printf("nb elems ciel: %d", ciel_av->liste_ciel.nb_elements);
+    printf("nb elems ciel: %d\n", ciel_av->liste_ciel.nb_elements);
 
     //Atterrisage 
-    printf("Atterrisage\n");
-    printf("Modèle de l'avion:%s          ID:%d\n", ciel_av->liste_ciel.premier->nom, ciel_av->liste_ciel.premier->id);
-    affichage_decollage_atterrisage();
     changement_liste(&ciel_av->liste_ciel, &aiguillage(ciel_av->liste_ciel, tab)->liste_piste, tab, ciel_av, parking_av);
+    printf("Modèle de l'avion:%s          ID:%d\n", ciel_av->liste_ciel.premier->nom, ciel_av->liste_ciel.premier->id);
     affichage_principal(ciel_av, parking_av, tab);
     system("clear");
 
     //Decollage
     changement_liste(&piste_plus_occupée(tab)->liste_piste, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
+    printf("Modèle de l'avion:%s          ID:%d\n", ciel_av->liste_ciel.premier->nom, ciel_av->liste_ciel.premier->id);
     affichage_principal(ciel_av, parking_av, tab);
     system("clear");
 
@@ -145,15 +144,9 @@ int main()
     changement_liste(&parking_av->liste_parking, &aiguillage(parking_av->liste_parking, tab)->liste_piste, tab, ciel_av, parking_av);
     affichage_principal(ciel_av, parking_av, tab);
 
-    // changement_liste(&parking_av->liste_parking, &aiguillage(parking_av->liste_parking, tab)->liste_piste, tab, ciel_av, parking_av);
-    // Clignotement("Décollage");
-    // sleep(1);
-    // changement_liste(&aiguillage(ciel_av->liste_ciel, tab)->liste_piste, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
-    //changement_liste(&parking_av->liste_parking, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
-
     printf("Programme en cours (appuyez sur 'q' pour arrêter)...\n");
     sleep(2);
-    // system("clear");
+    system("clear");
 
     usleep(100000); // simulation d’un travail (100ms)
     // Vérifie si une touche a été pressée
@@ -165,10 +158,9 @@ int main()
         printf("\nArrêt demandé.\n");
         sleep(1.5);
         printf("Sauvegarde des données en cours...\n");
+        sauvegarde(tab, parking_av, ciel_av);
         sleep(1);
         printf("A bientôt cher aviateur !\n");
-        sauvegarde(tab, parking_av, ciel_av);
-
         free_toute_listes(tab, parking_av, ciel_av);
 
         printf("\n");

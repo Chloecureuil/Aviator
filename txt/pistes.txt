@@ -1,4 +1,4 @@
-Piste: id: 34 , longueur: 3000.000000 , limite: 10, categorie: 0, occuper:0 
+Piste: id: 18 , longueur: 3000.000000 , limite: 10, categorie: 0, occuper:0 
+Diamond , id: 8181 categorie: 1 etat:1 passagers:37 ;
 Piste: id: 35 , longueur: 2000.000000 , limite: 7, categorie: 1, occuper:0 
-Piste: id: 5 , longueur: 1000.000000 , limite: 5, categorie: 2, occuper:0 
-Falcon , id: 27 categorie: 2 etat:1 passagers:4 ;
+Piste: id: 12 , longueur: 1000.000000 , limite: 5, categorie: 2, occuper:0 

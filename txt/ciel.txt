@@ -1,1 +1,5 @@
-Dassault , id: 492 categorie: 0 etat:1 passagers:162 ;
+Cessna , id: 1005 categorie: 2 etat:0 passagers:8 ;
+Diamond , id: 814 categorie: 1 etat:0 passagers:37 ;
+Boeing , id: 21 categorie: 0 etat:1 passagers:393 ;
+Diamond , id: 2629 categorie: 2 etat:0 passagers:4 ;
+Dassault , id: 2422 categorie: 2 etat:0 passagers:5 ;
