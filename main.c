@@ -106,17 +106,16 @@ int main()
   while (1)
   {
     // --- CODE AUTOMATISÉ ---
-    printf("nb elems ciel: %d\n", ciel_av->liste_ciel.nb_elements);
-
+    
     //Atterrisage 
-    changement_liste(&ciel_av->liste_ciel, &aiguillage(ciel_av->liste_ciel, tab)->liste_piste, tab, ciel_av, parking_av);
     printf("Modèle de l'avion:%s          ID:%d\n", ciel_av->liste_ciel.premier->nom, ciel_av->liste_ciel.premier->id);
+    changement_liste(&ciel_av->liste_ciel, &aiguillage(ciel_av->liste_ciel, tab)->liste_piste, tab, ciel_av, parking_av);
     affichage_principal(ciel_av, parking_av, tab);
     system("clear");
 
     //Decollage
-    changement_liste(&piste_plus_occupée(tab)->liste_piste, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
     printf("Modèle de l'avion:%s          ID:%d\n", ciel_av->liste_ciel.premier->nom, ciel_av->liste_ciel.premier->id);
+    changement_liste(&piste_plus_occupée(tab)->liste_piste, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
     affichage_principal(ciel_av, parking_av, tab);
     system("clear");
 
