@@ -1,11 +1,11 @@
 Limite : 20 
-Embraer , id: 7522 categorie: 1 etat:1 passagers:118 ;
-Dassault , id: 4736 categorie: 1 etat:1 passagers:99 ;
-Dassault , id: 1744 categorie: 0 etat:1 passagers:201 ;
-Dassault , id: 1028 categorie: 2 etat:1 passagers:3 ;
-Diamond , id: 824 categorie: 1 etat:1 passagers:74 ;
-Falcon , id: 4914 categorie: 0 etat:1 passagers:220 ;
+Cessna , id: 333 categorie: 1 etat:1 passagers:22 ;
+Embraer , id: 1543 categorie: 0 etat:1 passagers:334 ;
+Boeing , id: 21 categorie: 0 etat:1 passagers:393 ;
+Embraer , id: 2644 categorie: 0 etat:1 passagers:227 ;
+Dassault , id: 6041 categorie: 2 etat:1 passagers:6 ;
+Boeing , id: 3735 categorie: 0 etat:1 passagers:287 ;
 Dassault , id: 9113 categorie: 2 etat:1 passagers:9 ;
 Falcon , id: 7283 categorie: 1 etat:1 passagers:73 ;
-Cessna , id: 6850 categorie: 1 etat:1 passagers:65 ;
-Cessna , id: 4490 categorie: 0 etat:1 passagers:282 ;
+Dassault , id: 7172 categorie: 1 etat:1 passagers:113 ;
+Cessna , id: 4572 categorie: 2 etat:1 passagers:9 ;

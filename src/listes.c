@@ -1,5 +1,6 @@
 #include "../include/listes.h"
 #include "../include/verifs.h"
+#include "../include/affichage.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -126,7 +127,7 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
     // test pour toute les pistes
     for (int i = 0; i < 3; i++)
     {
-        // Parking -> Piste correspondantes
+        // Parking -> Pistes correspondantes
         if (liste_depart == &pk->liste_parking &&
             liste_arrivee == &tab[i]->liste_piste)
         {
@@ -139,7 +140,7 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
                     usleep(500000);
                 }
                 tab[i]->est_occupee = 1;
-                affichage_decollage_atterrisage("Décolage");
+                affichage_decollage_atterrisage("Décollage");
                 transfert_premier(liste_arrivee, &c->liste_ciel);
                 tab[i]->est_occupee = 0;
             }
@@ -150,13 +151,13 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
                  liste_arrivee == &c->liste_ciel)
         {
             tab[i]->est_occupee = 1;
-            affichage_decollage_atterrisage("Décolage");
+            affichage_decollage_atterrisage("Décollage");
             transfert_premier(liste_depart, liste_arrivee);
             liste_arrivee->dernier->etat = VOL;
             tab[i]->est_occupee = 0;
         }
 
-        // Ciel ->(Piste)->Parking
+        // Ciel -> (Piste) -> Parking
         else if (liste_depart == &c->liste_ciel &&
                  liste_arrivee == &tab[i]->liste_piste)
         {
@@ -174,8 +175,8 @@ void changement_liste(Liste_Avion *liste_depart, Liste_Avion *liste_arrivee, pis
     return;
 }
 
-piste *aiguillage(Liste_Avion avion, piste *tab[3])
-{ // part du principe qu'il y a au mmoins 1 piste.
+piste *aiguillage(Liste_Avion avion, piste *tab[3]){ 
+    // part du principe qu'il y a au mmoins 1 piste.
     if (avion.premier == NULL)
     {
         return NULL;
@@ -186,8 +187,8 @@ piste *aiguillage(Liste_Avion avion, piste *tab[3])
         int indice_bonne_piste = 0;
         for (int i = 0; i != 3; i++)
         {
-            if (compte_taille(tab[i]->liste_piste) < plus_petit)
-            { // si plus_petit plus grand que le nbr d'avion ds la piste actuel, plus petit prend le nbr d'avion de la piste
+            if (compte_taille(tab[i]->liste_piste) < plus_petit){ 
+                // si plus_petit plus grand que le nbr d'avion ds la piste actuel, plus petit prend le nbr d'avion de la piste
                 plus_petit = compte_taille(tab[i]->liste_piste);
                 indice_bonne_piste = i;
             }
