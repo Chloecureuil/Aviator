@@ -15,28 +15,6 @@ int compte_taille(Liste_Avion liste){
     return cmpt;
 }
 
-// bool verif_limite_parking(parking *liste){
-//     int limite = 0;
-//     limite = compte_taille_liste(liste);
-//     if(limite <= liste->limite){
-//         return true;
-//     }
-//     else{
-//         return false;
-//     }
-// }
-
-// bool verif_limite_file(piste *liste){
-//     int limite = 0;
-//     limite = compte_taille_piste(liste);
-//     if(limite <= liste->limite){
-//         return true;
-//     }
-//     else{
-//         return false;
-//     }
-// }
-
 
 piste* piste_plus_occupée(piste* tab[3]){
     int plus_grand=compte_taille(tab[0]->liste_piste);

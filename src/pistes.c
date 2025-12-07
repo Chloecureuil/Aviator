@@ -42,30 +42,3 @@ ciel* creer_ciel(){
     nouv_ciel->liste_ciel = creer_liste_avion();
     return nouv_ciel;
 }
-
-// void affiche_liste_parking(parking park){
-//     avion* temp = park.liste_parking.premier;
-//     printf("Avions dans le parking (limite %d):\n", park.limite);
-//     while(temp != NULL){
-//         printf(" - Avion ID: %d, Nom: %s\n", temp->id, temp->nom);
-//         temp = temp->suiv;
-//     }
-// }
-
-// void affiche_liste_piste(piste pist){
-//     avion* temp = pist.liste_piste.premier;
-//     printf("Avions sur la piste ID %d (limite %d):\n", pist.id, pist.limite);
-//     while(temp != NULL){
-//         printf(" - Avion ID: %d, Nom: %s\n", temp->id, temp->nom);
-//         temp = temp->suiv;
-//     }
-// }
-
-// void affiche_liste_ciel(ciel c){
-//     avion* temp = c.liste_ciel.premier;
-//     printf("Avions dans le ciel:\n");
-//     while(temp != NULL){
-//         printf(" - Avion ID: %d, Nom: %s\n", temp->id, temp->nom);
-//         temp = temp->suiv;
-//     }
-// }
