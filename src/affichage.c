@@ -263,3 +263,17 @@ void affichage_decollage_atterrisage(char *texte)
     printf("                                                               /__/\n");
     sleep(3);
 }
+
+void piste_utilisée(piste* piste){
+    switch(piste->cat_piste){
+        case GRAND:
+            printf("Piste utilisé: %d, GRANDE PISTE\n", piste->id );
+            break;
+        case PETIT:
+            printf("Piste utilisé: %d, PETITE PISTE\n", piste->id );
+            break;
+        case MOYEN:
+            printf("Piste utilisé: %d, MOYENNE PISTE\n", piste->id );
+            break;
+    }
+}

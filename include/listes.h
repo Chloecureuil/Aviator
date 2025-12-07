@@ -12,9 +12,9 @@ struct Liste_Avion
 };
 
 typedef enum {
-    GRAND, //affaire, ligne
-    MOYEN, //affaire, leger
-    PETIT //affaire, leger
+    GRAND, //affaire, ligne //0
+    MOYEN, //affaire, leger //1
+    PETIT //affaire, leger //2
 } Categorie_piste;
 
 typedef struct Piste

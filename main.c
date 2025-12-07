@@ -101,6 +101,7 @@ int main()
     sleep(1);
   }
 
+ 
   enableRawMode();
 
   while (1)
@@ -109,15 +110,17 @@ int main()
 
     //Atterrisage 
     affichage_principal(ciel_av, parking_av, tab);
-    changement_liste(&ciel_av->liste_ciel, &aiguillage(ciel_av->liste_ciel, tab)->liste_piste, tab, ciel_av, parking_av);
+    piste_utilisée(aiguillage(ciel_av->liste_ciel, tab));
     printf("Modèle de l'avion:%s          ID:%d\n", ciel_av->liste_ciel.premier->nom, ciel_av->liste_ciel.premier->id);
+    changement_liste(&ciel_av->liste_ciel, &aiguillage(ciel_av->liste_ciel, tab)->liste_piste, tab, ciel_av, parking_av);
     system("clear");
 
     //Decollage
     affichage_principal(ciel_av, parking_av, tab);
-    changement_liste(&piste_plus_occupée(tab)->liste_piste, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
+    piste_utilisée(aiguillage(ciel_av->liste_ciel, tab));
     printf("Modèle de l'avion:%s          ID:%d\n", ciel_av->liste_ciel.premier->nom, ciel_av->liste_ciel.premier->id);
     printf("Piste de décollage ID:%d\n", piste_plus_occupée(tab)->id);
+    changement_liste(&piste_plus_occupée(tab)->liste_piste, &ciel_av->liste_ciel, tab, ciel_av, parking_av);
     system("clear");
 
     //Ajout d'un avion dans le ciel avec de la chance

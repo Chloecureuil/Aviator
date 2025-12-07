@@ -13,6 +13,7 @@ void affiche_liste_ciel(ciel* ciel);
 void affichage_liste_avions(Liste_Avion liste_avions);
 void affichage_boom();
 void affichage_decollage_atterrisage(char *texte);
+void piste_utilisée(piste* piste);
 
 
 #endif // AFFICHAGE_H
